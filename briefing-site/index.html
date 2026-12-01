@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F9F7F3">
+<title>Briefing site noivos e debutantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, doce, acolhedor — a papelaria festiva da Carol.
+   IDEA: uma folha de festa com confetes pastel caindo no topo.
+   PICTURE: faixa de confetes + o logo em cartão branco arredondado.
+   COLOUR and TYPE: off-white #F9F7F3, rosa #E0508A, lilás acinzentado; Fredoka + Nunito.
+   LAYOUT: coluna única de até 640px, cartões brancos suaves. */
+:root{color-scheme:light;--bg:#F9F7F3;--card:#fff;--ink:#4a4256;--mute:#857b92;--line:#ece6ef;--pink:#E0508A;--pink2:#fbe3ed;--lil:#b9a7e6;--mint:#a9e3c9;--sky:#b7e1f4;--peach:#f9b99a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.top{height:200px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath d='M20 24l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z' stroke='%23a9e3c9' stroke-width='2.5'/%3E %3Cpath d='M150 70l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z' stroke='%23f9b99a' stroke-width='2.5'/%3E %3Cpath d='M232 140l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z' stroke='%23f4a3c4' stroke-width='2.5'/%3E %3Crect x='70' y='18' width='10' height='26' rx='3' fill='%23f9b99a' transform='rotate%2835 75 31%29'/%3E %3Crect x='196' y='20' width='9' height='24' rx='3' fill='%23f4a3c4' transform='rotate%28-30 200 32%29'/%3E %3Crect x='100' y='120' width='9' height='22' rx='3' fill='%23b7e1f4' transform='rotate%2860 104 131%29'/%3E %3Crect x='30' y='110' width='8' height='20' rx='3' fill='%23f6d27a' transform='rotate%28-20 34 120%29'/%3E %3Cpath d='M110 30c6-8 14 4 20-4s14 4 20-4' stroke='%23b9a7e6' stroke-width='3'/%3E %3Cpath d='M180 100c-6 6 2 14-4 20s2 14-4 20' stroke='%23a9e3c9' stroke-width='3'/%3E %3Cpath d='M50 70c8 2 6 12 14 14s6 12 14 14' stroke='%23f4a3c4' stroke-width='3'/%3E %3Cpath d='M210 70q8-10 16 0t16 0' stroke='%23b7e1f4' stroke-width='3'/%3E %3Ccircle cx='128' cy='96' r='6' fill='%23d9cdf5'/%3E%3Ccircle cx='236' cy='104' r='5' fill='%23a9e3c9'/%3E%3Ccircle cx='16' cy='160' r='6' fill='%23b7e1f4'/%3E %3Ccircle cx='170' cy='160' r='5' fill='%23f9b99a'/%3E%3Ccircle cx='96' cy='70' r='4' fill='%23f4a3c4'/%3E%3Ccircle cx='246' cy='38' r='4' fill='%23b9a7e6'/%3E %3Cpath d='M60 160a6 6 0 1 1 6 6' stroke='%23b9a7e6' stroke-width='2.5'/%3E%3Cpath d='M140 150a5 5 0 1 0 5 5' stroke='%23f4a3c4' stroke-width='2.5'/%3E %3C/svg%3E") 0 0/260px 200px repeat-x;position:relative}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,var(--bg))}
+.wrap{max-width:660px;margin:-170px auto 0;padding:0 18px 80px;position:relative;z-index:1}
+header{text-align:center;margin-bottom:24px}
+.logo{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:22px;padding:8px 14px;box-shadow:0 6px 24px rgba(160,140,190,.12)}
+.logo img{display:block;width:210px;height:auto}
+h1{font:600 clamp(36px,8vw,46px)/1.05 Fredoka,sans-serif;color:var(--pink);margin:26px 0 6px;text-wrap:balance}
+.sub{font:700 18px Nunito,sans-serif;color:var(--mute);margin:0 0 14px}
+.intro{color:var(--mute);max-width:44ch;margin:0 auto}
+.modo{display:flex;gap:6px;justify-content:center;margin:22px auto 0;padding:5px;background:#fff;border:2px solid var(--line);border-radius:999px;width:max-content}
+.modo button{border:0;background:none;font:600 15px Nunito,sans-serif;padding:10px 22px;border-radius:999px;cursor:pointer;color:var(--mute);min-height:44px}
+.modo button[aria-pressed=true]{background:var(--pink);color:#fff}
+section{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,32px);margin:16px 0}
+h2{font:600 24px/1.15 Fredoka,sans-serif;color:var(--ink);margin:0 0 18px;display:flex;gap:10px;align-items:center}
+h2 i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#fff;flex:none}
+section:nth-of-type(6n+1) h2 i{background:var(--pink)}section:nth-of-type(6n+2) h2 i{background:var(--lil)}section:nth-of-type(6n+3) h2 i{background:#7fcfac}
+section:nth-of-type(6n+4) h2 i{background:#86c6e6}section:nth-of-type(6n+5) h2 i{background:#f29a76}section:nth-of-type(6n) h2 i{background:var(--pink)}
+.f{margin:0 0 18px}.f:last-child{margin-bottom:0}
+.l{display:block;font-weight:700;margin:0 0 7px}
+.l em{font-style:normal;color:var(--mute);font-weight:400;font-size:14px}
+.hint{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+input[type=text],input[type=date],input[type=time],textarea{width:100%;font:400 16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--pink)}button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg);font:600 15px Nunito,sans-serif;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.count{float:right;font-size:13px;color:var(--pink)}
+.cards{display:grid;gap:8px}
+.card{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 16px;cursor:pointer;font:400 14.5px/1.4 Nunito;color:var(--mute)}
+.card b{display:block;font:700 16px Nunito,sans-serif;color:var(--ink)}
+.card[aria-pressed=true]{border-color:var(--pink);background:var(--pink2)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px}
+.swb{border:0;background:none;cursor:pointer;font:600 12.5px/1.2 Nunito;color:var(--mute);padding:0;display:grid;justify-items:center;gap:6px}
+.swb i{width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.1);display:block;position:relative}
+.swb[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pink)}
+.swb[aria-pressed=true]{color:var(--ink)}
+.swb.av[aria-pressed=true] i::after{content:"";position:absolute;inset:-4px;background:linear-gradient(45deg,transparent 46%,#c0262d 46% 54%,transparent 54%)}
+.area{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 10px;background:var(--bg)}
+.area.sim{border-color:#f4b6cf;background:#fff}
+.area .q{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.area .q b{font-weight:700}.area .q small{display:block;color:var(--mute);font-size:13.5px;font-weight:400}
+.area .q .chips{flex-wrap:nowrap}
+.extra{display:none;margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
+.area.sim .extra{display:block}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.fotos figure{margin:0;position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--line)}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos figure button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:16px}
+.add{aspect-ratio:1;border:2px dashed #f4b6cf;border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--pink);cursor:pointer;font-weight:700;font-size:14px;padding:6px}
+.add input{display:none}
+.note{font-size:14px;color:var(--mute);background:var(--pink2);border-radius:14px;padding:11px 14px;margin:10px 0 0}
+.acoes{display:grid;gap:10px;margin-top:24px}
+.btn{font:600 17px Fredoka,sans-serif;border-radius:999px;padding:14px 22px;cursor:pointer;min-height:52px;border:2px solid var(--pink);background:var(--pink);color:#fff;text-align:center;text-decoration:none}
+.btn.wpp{background:#3fc27a;border-color:#3fc27a}
+.btn.out{background:#fff;color:var(--pink)}
+.passo{display:none;text-align:center;border-color:#f4b6cf}.passo.on{display:block}.passo h2{justify-content:center}
+.salvo{text-align:center;font-size:13px;color:var(--mute);margin-top:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;transition:.25s;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.so-noiva,.so-deb{display:none}body.noiva .so-noiva,body.deb .so-deb{display:block}
+#pdf{display:none}
+@media(max-width:520px){.row{grid-template-columns:1fr}.top{height:170px}.wrap{margin-top:-145px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{margin:15mm}body{background:#fff}.top,.wrap,.toast{display:none}
+  #pdf{display:block;font:400 11pt/1.5 Nunito,sans-serif;color:#4a4256}
+  #pdf .lg{display:block;width:150px;margin:0 auto}
+  #pdf h1{font:600 26pt/1 Fredoka,sans-serif;color:#E0508A;text-align:center;margin:10px 0 2px}
+  #pdf .s{font-weight:700;color:#857b92;text-align:center;margin:0 0 14px}
+  #pdf h3{font:600 14pt Fredoka,sans-serif;color:#E0508A;border-bottom:2px solid #fbe3ed;margin:16px 0 6px;padding-bottom:3px;break-after:avoid}
+  #pdf p{margin:3px 0}#pdf b{font-weight:700}
+  #pdf .ph{display:flex;flex-wrap:wrap;gap:6px}#pdf .ph img{width:31%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+}
+</style>
+</head>
+<body class="deb">
+<div class="top" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="logo"><img src="data:image/jpeg;base64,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" alt="Festa com a Carol"></div>
+  <h1 id="titulo">Briefing site noivos e debutantes</h1>
+  <p class="sub" id="sub">Briefing site debutante</p>
+  <p class="intro" id="intro"></p>
+  <div class="modo" role="group" aria-label="Tipo de evento">
+    <button type="button" data-modo="deb" aria-pressed="true">Debutante</button>
+    <button type="button" data-modo="noiva" aria-pressed="false">Noivos</button>
+  </div>
+</header>
+
+<form id="form" autocomplete="off">
+<section>
+  <h2><i>1</i><span id="h-festa">Sobre a festa</span></h2>
+  <div class="so-deb">
+    <div class="f"><label class="l" for="nome">Nome da debutante</label><input type="text" id="nome" name="nome"></div>
+    <div class="row f">
+      <div><label class="l" for="apelido">Apelido <em>(opcional)</em></label><input type="text" id="apelido" name="apelido"></div>
+      <div><label class="l" for="insta">Instagram <em>(opcional)</em></label><input type="text" id="insta" name="insta" placeholder="@"></div>
+    </div>
+  </div>
+  <div class="so-noiva">
+    <div class="row f">
+      <div><label class="l" for="noiva">Nome da noiva</label><input type="text" id="noiva" name="noiva"></div>
+      <div><label class="l" for="par">Nome do(a) parceiro(a)</label><input type="text" id="par" name="par"></div>
+    </div>
+    <div class="row f">
+      <div><label class="l" for="como">Como querem aparecer <em>(ex: Ana & Leo)</em></label><input type="text" id="como" name="como"></div>
+      <div><label class="l" for="instaN">Instagram <em>(opcional)</em></label><input type="text" id="instaN" name="instaN" placeholder="@"></div>
+    </div>
+  </div>
+  <div class="row f">
+    <div><label class="l" for="data">Data</label><input type="date" id="data" name="data"></div>
+    <div><label class="l" for="hora">Horário</label><input type="time" id="hora" name="hora"></div>
+  </div>
+  <div class="row f">
+    <div><label class="l" for="local">Local ou salão</label><input type="text" id="local" name="local"></div>
+    <div><label class="l" for="cidade">Cidade</label><input type="text" id="cidade" name="cidade"></div>
+  </div>
+  <div class="f"><span class="l" id="l-tipo">Como vai ser a festa?</span><div class="chips" data-grupo="tipo" data-max="1"></div></div>
+</section>
+
+<section>
+  <h2><i>2</i><span id="h-pers">Sua personalidade</span></h2>
+  <div class="f"><span class="l"><span id="l-pers">Como você se descreve?</span> <span class="count" data-count="pers"></span></span><p class="hint">Escolha até 3 palavras</p><div class="chips" data-grupo="pers" data-max="3"></div></div>
+  <div class="f"><label class="l" for="outraPal">Outra palavra <em>(opcional)</em></label><input type="text" id="outraPal" name="outraPal"></div>
+</section>
+
+<section>
+  <h2><i>3</i>Tema e estilo</h2>
+  <div class="f"><span class="l">Tema desejado</span><div class="chips" data-grupo="tema" data-max="1"></div></div>
+  <div class="f"><label class="l" for="temaOutro">Se for outro tema, conta aqui <em>(opcional)</em></label><input type="text" id="temaOutro" name="temaOutro"></div>
+  <div class="f"><span class="l">Estilo visual que mais combina</span><p class="hint">Marque quantos quiser</p><div class="chips" data-grupo="estilo" data-max="99"></div></div>
+</section>
+
+<section>
+  <h2><i>4</i>Cores</h2>
+  <div class="f"><span class="l">Cores que você ama</span><p class="hint">Toque em quantas quiser</p><div class="sw" data-grupo="ama" data-max="99"></div></div>
+  <div class="f"><span class="l">Cores para evitar</span><div class="sw" data-grupo="evita" data-max="99" data-av></div></div>
+  <div class="f"><label class="l" for="tom">Algum tom específico? <em>(opcional)</em></label><input type="text" id="tom" name="tom" placeholder="Ex: rosa antigo, verde oliva, o tom do vestido…"></div>
+</section>
+
+<section>
+  <h2><i>5</i>O site</h2>
+  <div class="f"><label class="l" for="endereco">Como você gostaria que fosse o link do site?</label><p class="hint" id="h-end"></p><input type="text" id="endereco" name="endereco"></div>
+  <div class="f"><label class="l" for="abertura">Frase de abertura <em>(opcional)</em></label><textarea id="abertura" name="abertura" style="min-height:70px" placeholder="Pode ser uma frase, um verso ou deixar que eu sugira"></textarea></div>
+</section>
+
+<section>
+  <h2><i>6</i>O que vai ter no site?</h2>
+  <p class="hint" style="margin:-8px 0 16px">Responda sim ou não para cada área. Quando for sim, aparecem alguns detalhes para preencher.</p>
+  <div id="areas"></div>
+</section>
+
+<section>
+  <h2><i>7</i>Inspirações</h2>
+  <div class="f"><span class="l">Referências</span><p class="hint">Sites que você gostou, prints do Pinterest, decoração, vestido… até 9 imagens</p>
+    <div class="fotos" id="fotos"><label class="add">+ Adicionar foto<input type="file" accept="image/*" multiple id="addFoto"></label></div></div>
+  <div class="f"><label class="l" for="links">Links (sites de referência, Pinterest, Instagram)</label><textarea id="links" name="links"></textarea></div>
+  <div class="f"><label class="l" for="detalhes">Mais algum detalhe importante?</label><textarea id="detalhes" name="detalhes"></textarea></div>
+</section>
+
+<div class="acoes">
+  <button type="button" class="btn" id="bPdf">Gerar PDF</button>
+  <button type="button" class="btn wpp" id="bWpp">Enviar no WhatsApp</button>
+  <button type="button" class="btn out" id="bCopy">Copiar respostas</button>
+</div>
+
+<section class="passo" id="passo">
+  <h2>Falta só um passo</h2>
+  <p>Como você quer lista de presentes, preenche também suas medidas e me manda os dois PDFs juntos no WhatsApp.</p>
+  <a class="btn" id="linkMedidas" href="#" style="display:inline-block;margin-top:8px">Preencher minhas medidas</a>
+</section>
+
+<p class="salvo">Suas respostas ficam salvas neste aparelho. Pode parar e continuar depois.</p>
+</form>
+</div>
+<div id="pdf"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ====== CONFIGURE AQUI ====== */
+const WHATSAPP = '';            // ex: '5511999999999' (vazio = a cliente escolhe o contato)
+const LINK_MEDIDAS = '';        // link do formulário de medidas (vazio = esconde o "Falta só um passo")
+/* ============================ */
+
+const ta=(n,ph='')=>`<textarea name="${n}" placeholder="${ph}"></textarea>`;
+const tx=(n,ph='')=>`<input type="text" name="${n}" placeholder="${ph}">`;
+/* Áreas do site: [id, título debutante, título noiva, descrição, detalhes quando "Sim"] */
+const AREAS=[
+  ['sobre','Terá área “Sobre mim”?','Terá área “Nossa história”?','Um texto especial contando a sua história',
+    d=>`<label class="l">${d?'Conta um pouco sobre você':'Conta a história de vocês'}</label><p class="hint">${d?'Do que gosta, o que esse dia significa…':'Como se conheceram, o pedido, momentos marcantes…'} Pode escrever do seu jeito que eu ajusto.</p>${ta('t_sobre')}`],
+  ['video','Vai querer colocar vídeo?','Vai querer colocar vídeo?','Vídeo de abertura, ensaio, save the date ou recado',
+    ()=>`<label class="l">Que tipo de vídeo?</label><div class="chips" data-grupo="videoTipo" data-max="99"></div><label class="l" style="margin-top:14px">Já tem o vídeo? Cole o link <em>(YouTube, Drive, Instagram)</em></label>${tx('t_video','Se ainda não tiver, pode mandar depois')}`],
+  ['musica','Terá música tocando no site?','Terá música tocando no site?','Uma música de fundo ao abrir o site',
+    ()=>`<label class="l">Qual música? <em>(ou deixe que eu sugira)</em></label>${tx('t_musica','Nome e cantor ou link')}`],
+  ['contagem','Terá contagem regressiva?','Terá contagem regressiva?','Dias, horas e minutos até a festa',null],
+  ['galeria','Terá galeria de fotos?','Terá galeria de fotos?','Fotos do ensaio ou momentos especiais',
+    ()=>`<p class="note" style="margin:0">As fotos você me manda depois em alta qualidade pelo WhatsApp ou Google Drive.</p><label class="l" style="margin-top:14px">Quantas fotos mais ou menos? <em>(opcional)</em></label>${tx('t_galeria')}`],
+  ['local','Terá local com mapa?','Terá cerimônia e festa com mapa?','Endereço com botão para abrir no GPS',
+    d=>d?`<label class="l">Endereço completo</label>${tx('t_local')}`:`<label class="l">Endereço da cerimônia</label>${tx('t_local')}<label class="l" style="margin-top:14px">Endereço da festa <em>(se for outro)</em></label>${tx('t_local2')}`],
+  ['programacao','Terá programação da festa?','Terá programação do dia?','Os horários de cada momento',
+    d=>`<label class="l">Programação</label>${ta('t_programacao',d?'Ex: 20h recepção · 21h entrada · 22h valsa · 23h pista':'Ex: 16h cerimônia · 17h coquetel · 19h jantar · 21h pista')}`],
+  ['rsvp','Terá confirmação de presença?','Terá confirmação de presença?','Os convidados confirmam pelo site',
+    ()=>`<label class="l">Como vão confirmar?</label><div class="cards" data-grupo="rsvp" data-max="1"></div><label class="l" style="margin-top:14px">O que perguntar ao convidado?</label><div class="chips" data-grupo="perguntas" data-max="99"></div><label class="l" style="margin-top:14px">Data limite para confirmar <em>(opcional)</em></label><input type="date" name="t_prazo">`],
+  ['presentes','Terá lista de presentes?','Terá lista de presentes?','Pix, presentes simbólicos ou link de loja',
+    ()=>`<label class="l">Como vai ser a lista?</label><div class="cards" data-grupo="presentes" data-max="1"></div><label class="l" style="margin-top:14px">Chave Pix ou link da lista <em>(se já tiver)</em></label>${tx('t_pix')}`],
+  ['dress','Terá dress code?','Terá dress code?','Orientação de traje para os convidados',
+    ()=>`<label class="l">Qual o dress code?</label>${tx('t_dress','Ex: esporte fino, evitar branco, tons pastel')}`],
+  ['pessoas','Terá área da corte de 15?','Terá área de padrinhos e madrinhas?','Nomes e fotos das pessoas especiais',
+    ()=>`<label class="l">Nomes <em>(e, se quiser, uma frase sobre cada um)</em></label>${ta('t_pessoas')}`],
+  ['recados','Terá mural de recados?','Terá mural de recados?','Os convidados deixam mensagens no site',null],
+  ['playlist','Terá playlist da festa?','Terá playlist da festa?','Convidados sugerem músicas ou ouvem a playlist',
+    ()=>`<label class="l">Link da playlist <em>(se já tiver)</em></label>${tx('t_playlist','Spotify, YouTube…')}`],
+  ['dicas','Terá hospedagem e dicas?','Terá hospedagem e dicas?','Para convidados de fora: hotéis, salão, transporte',
+    ()=>`<label class="l">Quais dicas?</label>${ta('t_dicas')}`],
+  ['outra','Quer alguma outra área?','Quer alguma outra área?','Algo que não está na lista',
+    ()=>`<label class="l">Qual?</label>${tx('t_outra')}`]
+];
+const COMUM={
+  pers:['Delicada','Ousada','Romântica','Divertida','Elegante','Clássica','Moderna','Sofisticada','Alegre','Sonhadora','Minimalista','Extrovertida','Misteriosa','Autêntica','Doce','Marcante'],
+  estilo:['Floral','Luxuoso com dourado','Minimalista','Romântico','Moderno','Vintage','Aquarela e delicado','Geométrico','Clean e editorial','Boho'],
+  cores:[['Branco','#ffffff'],['Off-white','#f4efe6'],['Nude','#e3c7b0'],['Champagne','#e8d6b3'],['Dourado','#c9a45c'],['Rosé gold','#d8a38f'],['Prata','#c7c9cc'],['Rosa blush','#f2cfd0'],['Rosa pink','#e3608f'],['Lilás','#c7b3e0'],['Azul serenity','#a9c3e6'],['Azul marinho','#1f2f57'],['Tiffany','#81d8d0'],['Verde sálvia','#a7b89a'],['Verde esmeralda','#1f6b4f'],['Terracota','#c06a48'],['Marsala','#7a2a35'],['Vermelho','#c0262d'],['Preto','#141414']],
+  videoTipo:['Vídeo de abertura','Ensaio fotográfico','Save the date','Recado para os convidados','Retrospectiva'],
+  rsvp:[['Formulário no próprio site','O convidado preenche e você recebe a lista pronta'],['Botão para o WhatsApp','Abre uma mensagem pronta para você'],['Pelo link da assessoria','Direciono para o sistema da sua assessoria']],
+  perguntas:['Nome completo','Quantidade de acompanhantes','Nome dos acompanhantes','Crianças e idades','Telefone','Restrição alimentar','Mensagem'],
+  presentes:[['Pix','Botão com a chave Pix e QR Code'],['Lista com valores','Presentes simbólicos pagos por Pix'],['Link de loja','Direciono para lista em loja ou site de presentes']]
+};
+const MODOS={
+  deb:{titulo:'Briefing site noivos e debutantes',tag:'Briefing site debutante',intro:'Me conta tudo sobre a sua festa e sobre você. Quanto mais detalhes, mais o site vai ter a sua cara. No final, toque em Gerar PDF e me envie pelo WhatsApp.',
+    hFesta:'Sobre a festa',lTipo:'Como vai ser a festa?',hPers:'Sua personalidade',lPers:'Como você se descreve?',hEnd:'Ex: sofia15anos, festadasofia',
+    tipo:['Tradicional com valsa','Balada ou festa moderna','Jantar ou coquetel','Outro'],
+    tema:['Paris','Jardim encantado','Baile de máscaras','Hollywood glamour','Princesa moderna','Neon e balada','Tiffany','Boho','Outro']},
+  noiva:{titulo:'Briefing site noivos e debutantes',tag:'Briefing site noivos',intro:'Me conta tudo sobre o casamento e sobre vocês. Quanto mais detalhes, mais o site vai ter a cara de vocês. No final, toque em Gerar PDF e me envie pelo WhatsApp.',
+    hFesta:'Sobre o casamento',lTipo:'Como vai ser o casamento?',hPers:'Personalidade do casal',lPers:'Como vocês se descrevem?',hEnd:'Ex: anaeleo, casamentoanaeleo',
+    tipo:['Cerimônia religiosa','Cerimônia e festa no mesmo local','Mini wedding','Destination wedding','Casamento civil','Outro'],
+    tema:['Clássico atemporal','Jardim e floral','Rústico chique','Boho','Praia','Black tie','Provençal romântico','Minimalista','Outro']}
+};
+const KEY='briefingSiteV2_';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let modo='deb',st;
+const opcoes=g=>({tipo:MODOS[modo].tipo,tema:MODOS[modo].tema,ama:COMUM.cores,evita:COMUM.cores}[g]||COMUM[g]||['Sim','Não']);
+
+function load(){try{st=JSON.parse(localStorage.getItem(KEY+modo))}catch(e){}st=st&&st.sel?st:{sel:{},campos:{},fotos:[]}}
+function save(){try{localStorage.setItem(KEY+modo,JSON.stringify(st))}catch(e){try{localStorage.setItem(KEY+modo,JSON.stringify({...st,fotos:[]}))}catch(_){}}}
+
+function render(){
+  const m=MODOS[modo],d=modo==='deb';
+  document.body.className=modo;document.title=m.titulo;
+  for(const [id,k] of [['titulo','titulo'],['intro','intro'],['h-festa','hFesta'],['l-tipo','lTipo'],['h-pers','hPers'],['l-pers','lPers'],['h-end','hEnd'],['sub','tag']]) $('#'+id).textContent=m[k];
+  $$('.modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===modo));
+  $('#areas').innerHTML=AREAS.map(([id,td,tn,desc,ex])=>`<div class="area" data-area="${id}"><div class="q"><div><b>${d?td:tn}</b><small>${desc}</small></div><div class="chips" data-grupo="a_${id}" data-max="1"></div></div>${ex?`<div class="extra">${ex(d)}</div>`:''}</div>`).join('');
+  $$('[data-grupo]').forEach(box=>{
+    const g=box.dataset.grupo,sel=st.sel[g]||[];
+    if(box.classList.contains('sw')) box.innerHTML=opcoes(g).map(([n,c])=>`<button type="button" class="swb${box.hasAttribute('data-av')?' av':''}" data-v="${esc(n)}" aria-pressed="${sel.includes(n)}"><i style="background:${c}"></i>${esc(n)}</button>`).join('');
+    else if(box.classList.contains('cards')) box.innerHTML=opcoes(g).map(([n,ds])=>`<button type="button" class="card" data-v="${esc(n)}" aria-pressed="${sel.includes(n)}"><b>${esc(n)}</b>${esc(ds)}</button>`).join('');
+    else box.innerHTML=opcoes(g).map(n=>`<button type="button" class="chip" data-v="${esc(n)}" aria-pressed="${sel.includes(n)}">${esc(n)}</button>`).join('');
+  });
+  $$('#form input[name],#form textarea[name]').forEach(el=>el.value=st.campos[el.name]||'');
+  areas();limites();fotos();passo();
+}
+function areas(){$$('.area').forEach(a=>a.classList.toggle('sim',(st.sel['a_'+a.dataset.area]||[])[0]==='Sim'))}
+function limites(){$$('[data-grupo]').forEach(box=>{const max=+box.dataset.max,n=(st.sel[box.dataset.grupo]||[]).length;
+  if(max>1&&max<99) box.querySelectorAll('button').forEach(b=>b.disabled=n>=max&&b.getAttribute('aria-pressed')!=='true');
+  const c=$(`[data-count="${box.dataset.grupo}"]`);if(c)c.textContent=`${n} de ${max}`})}
+function passo(){$('#passo').classList.toggle('on',!!LINK_MEDIDAS&&(st.sel.a_presentes||[])[0]==='Sim');if(LINK_MEDIDAS)$('#linkMedidas').href=LINK_MEDIDAS}
+function fotos(){const add=$('#fotos .add');$$('#fotos figure').forEach(f=>f.remove());
+  st.fotos.forEach((src,i)=>{const f=document.createElement('figure');f.innerHTML=`<img alt="Referência ${i+1}"><button type="button" aria-label="Remover foto" data-rm="${i}">×</button>`;f.querySelector('img').src=src;add.before(f)});
+  add.style.display=st.fotos.length>=9?'none':'grid'}
+function reduz(file){return new Promise(r=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,700/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.72))};img.onerror=()=>r(null);img.src=u})}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800)}
+
+function respostas(){
+  const m=MODOS[modo],d=modo==='deb',c=st.campos,s=g=>(st.sel[g]||[]).join(', ')||'—',v=k=>c[k]||'—',dt=x=>x?x.split('-').reverse().join('/'):'—';
+  const festa=d?[['Debutante',v('nome')],['Apelido',v('apelido')],['Instagram',v('insta')]]:[['Noiva',v('noiva')],['Parceiro(a)',v('par')],['Como aparecer',v('como')],['Instagram',v('instaN')]];
+  const det={video:[['Tipo',s('videoTipo')],['Link',v('t_video')]],sobre:[['Texto',v('t_sobre')]],galeria:[['Quantidade',v('t_galeria')]],local:[['Endereço',v('t_local')],...(d?[]:[['Festa',v('t_local2')]])],
+    programacao:[['Horários',v('t_programacao')]],rsvp:[['Como',s('rsvp')],['Perguntas',s('perguntas')],['Prazo',dt(c.t_prazo)]],presentes:[['Tipo',s('presentes')],['Pix ou link',v('t_pix')]],
+    dress:[['Qual',v('t_dress')]],pessoas:[['Nomes',v('t_pessoas')]],musica:[['Música',v('t_musica')]],playlist:[['Link',v('t_playlist')]],dicas:[['Dicas',v('t_dicas')]],outra:[['Qual',v('t_outra')]]};
+  const areasR=AREAS.map(([id,td,tn])=>{const r=(st.sel['a_'+id]||[])[0]||'—',t=(d?td:tn).replace(/^(Terá|Vai querer|Quer) /,'').replace(/\?$/,'').replace(/[“”]/g,'');
+    return [t.charAt(0).toUpperCase()+t.slice(1),r+(r==='Sim'&&det[id]?' · '+det[id].map(([k,x])=>`${k}: ${x}`).join(' · '):'')]});
+  return [
+    [m.hFesta,[...festa,['Data',dt(c.data)],['Horário',v('hora')],['Local',v('local')],['Cidade',v('cidade')],['Tipo',s('tipo')]]],
+    [m.hPers,[['Palavras',s('pers')],['Outra palavra',v('outraPal')]]],
+    ['Tema e estilo',[['Tema',s('tema')],['Outro tema',v('temaOutro')],['Estilo',s('estilo')]]],
+    ['Cores',[['Ama',s('ama')],['Evitar',s('evita')],['Tom específico',v('tom')]]],
+    ['O site',[['Link desejado',v('endereco')],['Frase de abertura',v('abertura')]]],
+    ['Áreas do site',areasR],
+    ['Inspirações',[['Links',v('links')],['Detalhes',v('detalhes')],['Fotos',st.fotos.length?st.fotos.length+' foto(s) no PDF':'—']]]
+  ];
+}
+const texto=()=>`*${MODOS[modo].tag}*\n`+respostas().map(([t,l])=>`\n*${t}*\n`+l.map(([k,v])=>`${k}: ${v}`).join('\n')).join('\n');
+
+$$('.modo button').forEach(b=>b.onclick=()=>{modo=b.dataset.modo;location.hash=modo==="noiva"?"noivos":"debutante";load();render()});
+$('#form').addEventListener('click',e=>{
+  const b=e.target.closest('[data-grupo] button');
+  if(b){const box=b.parentElement,g=box.dataset.grupo,max=+box.dataset.max,v=b.dataset.v;let a=st.sel[g]||[];
+    if(a.includes(v))a=a.filter(x=>x!==v);else if(max===1)a=[v];else if(a.length<max)a=[...a,v];
+    st.sel[g]=a;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',a.includes(x.dataset.v)));areas();limites();passo();save();return}
+  const rm=e.target.closest('[data-rm]');if(rm){st.fotos.splice(+rm.dataset.rm,1);fotos();save()}
+});
+$('#form').addEventListener('input',e=>{if(e.target.name){st.campos[e.target.name]=e.target.value;save()}});
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#addFoto').onchange=async e=>{for(const f of [...e.target.files].slice(0,9-st.fotos.length)){const x=await reduz(f);if(x)st.fotos.push(x)}e.target.value='';fotos();save()};
+$('#bPdf').onclick=()=>{
+  $('#pdf').innerHTML=`<img class="lg" src="${$('.logo img').src}" alt=""><h1>${esc(MODOS[modo].tag)}</h1><p class="s">Festa com a Carol</p>`+
+    respostas().map(([t,l])=>`<h3>${esc(t)}</h3>`+l.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')).join('')+
+    (st.fotos.length?`<h3>Referências</h3><div class="ph">${st.fotos.map(s=>`<img src="${s}">`).join('')}</div>`:'');
+  toast('Na janela que abrir, escolha “Salvar como PDF”.');
+  try{window.print()}catch(err){toast('Não deu para abrir o PDF aqui. Use “Copiar respostas”.')}
+};
+$('#bWpp').onclick=()=>{const a=document.createElement('a');a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto()+(st.fotos.length?'\n\n(Vou enviar o PDF com as referências)':''))}`;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(texto());toast('Respostas copiadas ✓')}catch(e){toast('Não foi possível copiar neste aparelho')}};
+
+modo=["#noiva","#noivos"].includes(location.hash)?'noiva':'deb';load();render();
+}
+</script>
+</body>
+</html>
