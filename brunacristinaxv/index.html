@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruna Cristina XV</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Bruna Cristina · XV anos">
+<meta name="description" content="À meia-noite, a magia apenas começa. 15 anos da Bruna Cristina · 27 de fevereiro de 2027.">
+<meta property="og:description" content="À meia-noite, a magia apenas começa. 27 de fevereiro de 2027.">
+<meta property="og:image" content="https://byfestacomacarol.com.br/brunacristinaxv/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bruna Cristina de coroa, em retrato de perfil">
+<meta property="og:site_name" content="Festa com a Carol">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://byfestacomacarol.com.br/brunacristinaxv/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C7DFE9">
+<link rel="preload" href="fonts/royalford.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/violeta.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+b,strong,h3{font-weight:400}
+strong{color:var(--azul)}
+@font-face{font-family:"Violeta";src:url(fonts/violeta.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Royalford";src:url(fonts/royalford.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* VOICE: conto de fadas elegante, sereno e luminoso — azul, brilho e dourado.
+   IDEA: o convite de Cinderela da identidade: papel azul-céu, monograma em ouro, castelo, carruagem, relógio da meia-noite.
+   PICTURE: retrato da Bruna à direita, dissolvendo no céu azul, com castelo, relógio e pássaro da identidade e poeira dourada que segue o toque.
+   COLOUR and TYPE: #C7DFE9/#BED2DB céu, #1B6391 azul, #2A3763 marinho, ouro em degradê; Pinyon Script (no lugar da Violeta) + Cormorant (no lugar da Royalford).
+   LAYOUT: abertura do convite, capa com contagem, recado, filme, a festa com mapa, galeria com curtidas, presentes em página própria, rodapé. */
+:root{color-scheme:light;
+--ceu:#C7DFE9;--nevoa:#BED2DB;--azul:#1B6391;--marinho:#2A3763;--branco:#fff;--papel:#F6FAFC;--linha:#cfe0e8;--suave:#4f6a86;
+--ouro:#B8893A;--ouro-grad:linear-gradient(100deg,#B98A35 0%,#E9CF8E 35%,#B48535 60%,#DDBB6E 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--papel);color:var(--marinho);font:19px/1.6 Royalford,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+.band{padding:clamp(64px,9vw,120px) max(5vw,18px);position:relative}
+.wrap{max-width:1160px;margin:0 auto;position:relative;z-index:1}
+.center{text-align:center}
+.label{font:400 14px Royalford,Georgia,serif;letter-spacing:.32em;color:var(--azul);display:block;text-transform:uppercase}
+.titulo{font:400 clamp(54px,8vw,92px)/1.1 Violeta,cursive;margin:.1em 0 .15em;padding-inline:.15em;background:var(--ouro-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.lead{color:var(--suave);max-width:58ch;margin:0 auto 28px;font-size:20px}
+.divisor{display:flex;align-items:center;gap:14px;width:min(300px,70%);margin:6px auto 22px}
+.divisor::before,.divisor::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ouro))}
+.divisor::after{transform:scaleX(-1)}
+.divisor img{width:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:99px;border:1px solid var(--azul);background:var(--azul);color:#fff;font:400 15px Royalford,Georgia,serif;letter-spacing:.16em;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;text-transform:uppercase}
+.btn:hover{background:var(--marinho);transform:translateY(-1px);box-shadow:0 10px 24px rgba(27,99,145,.25)}
+.btn:focus-visible,.pg-voltar:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.btn.vazado{background:transparent;color:var(--azul)}
+.btn.vazado:hover{background:#fff}
+.btn.ouro{background:var(--ouro-grad);border-color:#c9a25a;color:#fff;text-shadow:0 1px 1px rgba(120,80,20,.35)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn svg{width:17px;height:17px;flex:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}.reveal.in{opacity:1;transform:none}
+
+/* abertura */
+.abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:var(--ceu) url(img/p-lacos.webp) center/900px;transition:opacity .9s ease,visibility .9s}
+.abertura::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,255,255,.55),rgba(199,223,233,.85))}
+.abertura.sai{opacity:0;visibility:hidden}
+.ab-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.ab-frase{margin:0;color:var(--azul);font-size:clamp(20px,2.6vw,24px);font-style:italic}
+.ab-dica{margin:0;font:400 14px Royalford,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--azul);opacity:.85;animation:pisca 2.4s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.35}}
+.env{position:relative;width:min(460px,86vw);aspect-ratio:3/2;perspective:1500px;margin-top:clamp(70px,14vh,150px)}
+.env::after{content:"";position:absolute;left:4%;right:4%;bottom:-6%;height:14%;background:radial-gradient(ellipse at center,rgba(30,45,75,.35),transparent 70%);filter:blur(6px);z-index:-1}
+.papel{background-color:#a9c5de;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .28  0 0 0 0 .4  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),linear-gradient(160deg,rgba(255,255,255,.18),rgba(0,0,0,.04))}
+.papel::before{content:"";position:absolute;inset:0;background:inherit;mix-blend-mode:multiply;opacity:.35;pointer-events:none}
+.env-back{position:absolute;inset:0;border-radius:4px;background-color:#8fafcb;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .28  0 0 0 0 .4  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#86a8c6,#9ab8d2);box-shadow:0 30px 60px -26px rgba(30,45,75,.6),0 2px 4px rgba(30,45,75,.2)}
+.env-carta{position:absolute;left:5%;right:5%;top:5%;bottom:4%;z-index:2;background:#fdfcf9;background-image:linear-gradient(170deg,#fffefb,#f6f3ec);border-radius:3px;outline:1px solid rgba(184,137,58,.6);outline-offset:-8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7% 8% 0;gap:6px;transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s;box-shadow:0 4px 12px -6px rgba(30,45,75,.35)}
+.env-carta img.m{width:22%}
+.env-carta img.l{width:92%}
+.env-carta small{font:400 clamp(12px,2.6vw,15px) Royalford,Georgia,serif;letter-spacing:.24em;color:var(--azul)}
+.env-frente-w{position:absolute;inset:0;z-index:3;filter:drop-shadow(0 -2px 3px rgba(30,45,75,.22));pointer-events:none}
+.env-frente{position:absolute;inset:0;border-radius:4px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-frente::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.05) 0 49.8%,transparent 50%),linear-gradient(to top left,transparent 0 50%,rgba(255,255,255,.08) 50.2%);pointer-events:none}
+.env-aba-w{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transition:transform .75s cubic-bezier(.5,0,.3,1);filter:drop-shadow(0 4px 4px rgba(30,45,75,.3))}
+.env-aba{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:4px 4px 0 0;background-color:#b2cce3}
+.env-cordas{position:absolute;inset:-3% 0;z-index:5;width:100%;height:106%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1.5px 1px rgba(30,45,75,.35));transition:opacity .45s,transform .6s}
+.env-lacre{all:unset;position:absolute;left:50%;top:60%;z-index:6;width:clamp(84px,20vw,104px);aspect-ratio:308/301;translate:-50% -50%;cursor:pointer;display:grid;place-items:center;background:url(img/lacre.webp) center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(40,30,10,.38)) drop-shadow(0 1px 1px rgba(40,30,10,.3));transition:transform .35s,opacity .35s}
+.env-lacre img{width:52%;margin:-3% 0 0 -2%;filter:brightness(.5) saturate(1.3) drop-shadow(0 1px 0 rgba(255,236,170,.85)) drop-shadow(0 -1px 0 rgba(80,52,8,.5));opacity:.9}
+.env-lacre:hover{transform:scale(1.05)}
+.env-lacre:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+.env-lacre::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(233,207,142,.85);animation:onda 2.4s ease-out infinite}
+@keyframes onda{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.env.aberto .env-lacre{transform:scale(.4) rotate(-20deg);opacity:0;pointer-events:none}
+.env.aberto .env-cordas{opacity:0;transform:translateY(14px)}
+.env.aberto .env-aba-w{transform:rotateX(180deg)}
+.env.atras .env-aba-w{z-index:1}
+.env.aberto .env-carta{transform:translateY(-58%)}
+.env.aberto~.ab-dica{opacity:0;animation:none}
+@media(prefers-reduced-motion:reduce){.env-aba,.env-carta,.env-lacre{transition:none}.ab-dica,.env-lacre::after{animation:none}}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .35s,box-shadow .35s,transform .35s}
+nav .in{display:flex;align-items:center;gap:12px;max-width:1160px;margin:0 auto;padding:8px 16px}
+nav .mono{height:38px;width:auto;opacity:0;transition:opacity .3s}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;white-space:nowrap;padding:10px 12px;border-radius:99px;font:400 14px Royalford,Georgia,serif;letter-spacing:.14em;color:var(--marinho);text-decoration:none}
+nav a:hover,nav a.on{background:rgba(255,255,255,.7)}
+nav.solid{background:rgba(246,250,252,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
+nav.solid .mono{opacity:1}
+@media(max-width:760px){nav ul{margin:0}nav .mono{display:none}nav .in{justify-content:center}nav a{padding:10px 4px;font-size:12px;letter-spacing:.02em}}
+
+/* capa */
+.capa{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#d9eaf1 0%,var(--ceu) 55%,var(--nevoa) 100%)}
+.capa::before{content:"";position:absolute;inset:0;background:url(img/p-renda.webp) center/1100px;opacity:.35;mix-blend-mode:multiply}
+.capa::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--papel));z-index:3;pointer-events:none}
+#poeira{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.cena{position:absolute;pointer-events:none;will-change:transform}
+.capa-foto{position:absolute;inset:0 0 0 auto;width:60%;z-index:1;pointer-events:none;overflow:hidden}
+.capa-foto img{width:100%;height:100%;object-fit:cover;object-position:68% 30%;mix-blend-mode:multiply;filter:contrast(1.05) brightness(1.08);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 22%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 22%,#000 45%)}
+@media(prefers-reduced-motion:no-preference){.capa-foto img{animation:kb 26s ease-in-out infinite alternate;transform-origin:65% 35%}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.2%,-.8%)}}
+.capa-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(199,223,233,.25),transparent 50%)}
+.cena.relogio{left:2%;top:22px;width:clamp(150px,14vw,230px);z-index:2;opacity:.9;animation:pendulo 7s ease-in-out infinite;transform-origin:50% 0}
+.cena.passaro{left:40%;top:15%;width:clamp(40px,3.8vw,62px);z-index:2;animation:voa 6s ease-in-out infinite}
+@keyframes pendulo{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+@keyframes voa{0%,100%{translate:0 0;rotate:-4deg}50%{translate:14px -18px;rotate:5deg}}
+.capa-txt{position:relative;z-index:5;text-align:center;padding:100px 20px 90px;width:min(600px,50%);margin-left:max(16px,calc((100vw - 1160px)/2))}
+.capa-txt .mono{width:clamp(110px,12vw,150px);margin:0 auto 6px;filter:drop-shadow(0 2px 8px rgba(255,255,255,.8))}
+.capa-txt .logo{width:min(600px,100%);margin:0 auto;filter:drop-shadow(0 2px 14px rgba(255,255,255,.9))}
+.frase{font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--azul);margin:16px 0 4px}
+.data{display:inline-flex;align-items:center;gap:16px;font:400 clamp(22px,3vw,30px) Royalford,Georgia,serif;letter-spacing:.18em;color:var(--marinho);margin:8px 0 24px;text-transform:uppercase}
+.data i{width:42px;height:1px;background:var(--ouro)}
+.contagem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto 28px}
+.contagem div{background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border:1px solid rgba(184,137,58,.45);border-radius:16px;padding:12px 6px 10px}
+.contagem b{display:block;font:400 clamp(30px,4.4vw,44px)/1 Royalford,Georgia,serif;color:var(--azul);font-variant-numeric:tabular-nums}
+.contagem span{font:400 12px Royalford,Georgia,serif;letter-spacing:.2em;color:var(--suave);text-transform:uppercase}
+.aviso-dia{margin:0 auto 24px;max-width:520px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid rgba(184,137,58,.5);border-radius:18px;padding:18px 22px;font-size:clamp(20px,2.4vw,24px);line-height:1.4;color:var(--marinho)}
+.aviso-dia .grande{display:block;font:400 clamp(38px,5vw,52px)/1.1 Violeta,cursive;background:var(--ouro-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.1em;margin-bottom:4px}
+.contagem b.tic{animation:tic .5s ease}
+@keyframes tic{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+@media(max-width:760px){
+  .capa{display:block;min-height:0}
+  .capa-foto{position:relative;width:100%;height:clamp(360px,100vw,520px)}
+  .capa-foto img{object-position:72% 20%;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 38%);mask-image:linear-gradient(0deg,transparent 0%,#000 38%)}
+  .cena.relogio{width:33vw;left:3vw;top:58px;opacity:.95;border-radius:50%;background:radial-gradient(circle,rgba(230,241,246,.85) 62%,transparent 71%)}
+  .cena.passaro{display:none}
+  .capa-txt{width:auto;margin:-80px 0 0;padding:0 18px 80px}
+  .capa-txt .mono{width:90px}
+}
+
+/* recado */
+.recado{background:#fff url(img/p-lacos.webp) center/760px}
+.recado::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.82)}
+.carta{max-width:780px;margin:0 auto;background:var(--ceu);border-radius:6px;padding:clamp(40px,6vw,72px) clamp(24px,6vw,72px);text-align:center;box-shadow:0 30px 70px -30px rgba(42,55,99,.35);outline:1px solid rgba(184,137,58,.7);outline-offset:-14px;position:relative;overflow:hidden}
+.carta .bg-castelo{position:absolute;left:-40px;bottom:-30px;width:240px;opacity:.28;pointer-events:none}
+.carta .bg-laco{position:absolute;right:26px;top:22px;width:70px;opacity:.75;pointer-events:none}
+.carta>*{position:relative}
+.carta .mono{width:120px;margin:0 auto 18px}
+.carta blockquote{margin:0;font:italic 400 clamp(22px,2.7vw,29px)/1.5 Royalford,Georgia,serif;color:var(--marinho);text-wrap:pretty}
+.carta .rel{position:absolute;right:-46px;top:-46px;width:170px;opacity:.4;pointer-events:none}
+.carta .label{margin-bottom:6px}
+.carta blockquote p{margin:0 0 .8em}
+.carta blockquote p:last-child{margin:0}
+.mural-sec{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.rec-form{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:clamp(22px,4vw,32px);display:flex;flex-direction:column;gap:14px;text-align:left}
+.rec-form h3{margin:0;font:400 22px Royalford,Georgia,serif;letter-spacing:.06em;color:var(--marinho);text-transform:uppercase}
+.rec-form label{font:400 14px Royalford,Georgia,serif;letter-spacing:.14em;color:var(--azul);text-transform:uppercase}
+.rec-form input,.rec-form textarea{font:19px Royalford,Georgia,serif;color:var(--marinho);background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:10px 14px;width:100%}
+.rec-form input{height:50px}
+.rec-form textarea{min-height:120px;resize:vertical}
+.rec-form input:focus,.rec-form textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(27,99,145,.15)}
+.rec-form .btn{align-self:flex-start}
+.rec-erro{margin:0;font-style:italic;color:#a33a3a;font-size:17px}
+.rec-erro:empty{display:none}
+.mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
+.nota{background:#fff;border:1px solid var(--linha);border-radius:4px 18px 18px 18px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:190px}
+.nota:nth-child(4n+2),.nota:nth-child(4n+3){background:var(--ceu)}
+.nota p{margin:0;font-size:18px;line-height:1.45;font-style:italic;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.nota.aberta p{display:block;-webkit-line-clamp:unset}
+.nota .mais{all:unset;cursor:pointer;font:400 13px Royalford,Georgia,serif;letter-spacing:.1em;color:var(--ouro);text-decoration:underline;text-underline-offset:3px;align-self:flex-start;text-transform:uppercase}
+.nota .mais:focus-visible{outline:2px solid var(--azul)}
+.nota .tag{font:400 11px Royalford,Georgia,serif;letter-spacing:.14em;color:var(--ouro);text-transform:uppercase}
+.nota-rod{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.nota b{font:400 13px Royalford,Georgia,serif;letter-spacing:.12em;color:var(--azul);text-transform:uppercase}
+.mural .vazio{grid-column:1/-1;margin:0;font-style:italic;color:var(--suave);text-align:center;padding:24px;border:1px dashed var(--linha);border-radius:18px;background:rgba(255,255,255,.7)}
+@media(max-width:820px){.mural-sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.mural{grid-template-columns:minmax(0,1fr)}}
+.carta .assina{font:400 clamp(40px,5vw,54px) Violeta,cursive;margin-top:18px;background:var(--ouro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* sobre a Bruna */
+.sobre-teaser{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(48px,6vw,80px)}
+.teaser{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:clamp(18px,4vw,40px);max-width:920px;margin:0 auto;width:100%;background:#fff;border:1px solid rgba(184,137,58,.7);border-radius:200px 28px 28px 200px;padding:14px clamp(20px,4vw,40px) 14px 14px;box-shadow:0 18px 50px -20px rgba(42,55,99,.35);transition:transform .25s,box-shadow .25s}
+.teaser:hover{transform:translateY(-2px);box-shadow:0 24px 60px -20px rgba(42,55,99,.45)}
+.teaser:focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
+.teaser-foto{flex:none;width:clamp(110px,16vw,160px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 1px var(--ouro)}
+.teaser-foto img{width:100%;height:100%;object-fit:cover}
+.teaser-txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.teaser-txt p{margin:0;font-style:italic;font-size:clamp(19px,2vw,24px);line-height:1.35;color:var(--azul);text-wrap:balance}
+@media(min-width:761px){.teaser-txt p{white-space:nowrap}}
+.teaser-txt .btn{pointer-events:none}
+.sobre-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,72px);align-items:center;max-width:1040px;margin:0 auto}
+.arco{position:relative;justify-self:center;width:min(400px,100%)}
+.arco .mold{aspect-ratio:4/5;border-radius:220px 220px 18px 18px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 1px var(--ouro),0 24px 60px -20px rgba(42,55,99,.45)}
+.arco .mold img{width:100%;height:100%;object-fit:cover;object-position:38% 30%}
+.arco .rel{position:absolute;right:-34px;bottom:-26px;width:120px;filter:drop-shadow(0 6px 10px rgba(42,55,99,.2))}
+.sobre-txt{display:flex;flex-direction:column;gap:1em;font-size:20px;color:var(--marinho)}
+.sobre-txt p{margin:0}
+.sobre-txt .abre{font-size:24px;font-style:italic;color:var(--azul);line-height:1.4}
+.assina-mae{font:400 clamp(36px,4.5vw,46px)/1.1 Violeta,cursive;background:var(--ouro-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.1em;margin-top:.2em!important}
+.amores{display:flex;flex-wrap:wrap;gap:8px}
+.amores span{font:400 14px Royalford,Georgia,serif;letter-spacing:.14em;padding:7px 14px;border:1px solid rgba(184,137,58,.6);border-radius:99px;background:#fff;color:var(--azul);text-transform:uppercase}
+@media(max-width:760px){.sobre-grid{grid-template-columns:minmax(0,1fr)}.arco{width:min(300px,80%)}.sobre-txt{text-align:center;align-items:center}.amores{justify-content:center}}
+@media(max-width:560px){.teaser{flex-direction:column;text-align:center;border-radius:28px;padding:24px 20px}.teaser-txt{align-items:center}}
+
+/* filme */
+.filme{background:var(--marinho) url(img/p-relogios.webp) center/900px;color:#e7f0f5}
+.filme::before{content:"";position:absolute;inset:0;background:rgba(42,55,99,.9)}
+.filme .label{color:#9fc3d8}.filme .lead{color:#b9cfdc}
+.moldura{max-width:960px;margin:0 auto;padding:12px;border:1px solid rgba(201,162,90,.8);border-radius:26px;position:relative}
+.moldura video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;object-fit:cover;display:block}
+.video-wrap{position:relative;border-radius:16px;overflow:hidden}
+.video-capa{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center;border-radius:16px;overflow:hidden}
+.video-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.video-capa::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,60,.15),rgba(20,30,60,.55));z-index:1}
+.video-capa:hover img{transform:scale(1.04)}
+.video-capa .play{position:relative;z-index:2;width:clamp(70px,10vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f0d99c,#c99a45 50%,#94682a);box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 8px rgba(233,207,142,.25);transition:transform .3s}
+.video-capa:hover .play{transform:scale(1.07)}
+.video-capa .play svg{width:34%;margin-left:8%;fill:#fff}
+.video-capa .txt{position:absolute;z-index:2;bottom:clamp(14px,3vw,26px);left:0;right:0;text-align:center;font:400 clamp(13px,1.6vw,16px) Royalford,Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.video-capa:focus-visible{outline:3px solid #E9CF8E;outline-offset:-3px}
+.moldura .rel{position:absolute;right:-34px;top:-44px;width:110px;opacity:.9;filter:brightness(1.6) saturate(.6);pointer-events:none}
+@media(max-width:600px){.moldura .rel{width:70px;right:-6px;top:-34px}}
+
+/* festa */
+.festa{background:var(--papel)}
+.convite{max-width:980px;margin:0 auto;background:var(--ceu);border-radius:8px;padding:clamp(28px,5vw,56px);box-shadow:0 30px 70px -30px rgba(42,55,99,.35);outline:1px solid rgba(184,137,58,.7);outline-offset:-14px;position:relative;overflow:hidden}
+.convite .bg-rel{position:absolute;right:-60px;top:-60px;width:220px;opacity:.35;pointer-events:none}
+.convite>*{position:relative}
+.infos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center;margin:0 auto 36px;max-width:760px}
+.info{background:#fff;border-radius:18px;padding:22px 16px 20px;box-shadow:0 18px 40px -24px rgba(42,55,99,.4);outline:1px solid rgba(184,137,58,.55);outline-offset:-7px}
+.info .label{margin-bottom:8px;font-size:15px}
+.info strong{display:block;font:400 clamp(34px,4.3vw,54px)/1.05 Royalford,Georgia,serif;color:var(--azul);white-space:nowrap}
+.info small{display:block;margin-top:6px;font-size:19px;font-style:italic;color:var(--suave)}
+.local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,44px);align-items:center}
+.local h3{margin:0 0 6px;font:400 clamp(24px,2.6vw,30px)/1.2 Royalford,Georgia,serif;letter-spacing:.06em;color:var(--marinho);text-transform:uppercase}
+.local p{margin:0 0 20px;font-style:italic;color:var(--suave);font-size:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.mapa{position:relative;min-height:340px;border-radius:20px;overflow:hidden;border:1px solid rgba(184,137,58,.6);background:#fff}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa .carro{position:absolute;left:50%;top:44%;width:120px;translate:-50% -50%;filter:drop-shadow(0 8px 10px rgba(42,55,99,.25));animation:boia 4s ease-in-out infinite}
+@keyframes boia{50%{translate:-50% calc(-50% - 8px)}}
+.mapa .tag{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:12px;padding:10px 14px;font-size:16px;color:var(--suave);text-decoration:none}
+.mapa .tag b{display:block;color:var(--marinho);font:400 18px Royalford,Georgia,serif;letter-spacing:.05em;text-transform:uppercase}
+.seletor{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(360px,100%);margin:0 auto 34px;background:#fff;border:1px solid var(--linha);border-radius:99px;padding:5px}
+.seletor button{all:unset;position:relative;z-index:1;text-align:center;font:400 15px Royalford,Georgia,serif;letter-spacing:.16em;color:var(--azul);padding:12px 10px;cursor:pointer;border-radius:99px;transition:color .3s;text-transform:uppercase}
+.seletor button:focus-visible{outline:2px solid var(--ouro)}
+.seletor button[aria-selected=true]{color:#fff}
+.pilula{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--azul);transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+.seletor.eles .pilula{transform:translateX(100%)}
+.traje-painel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:860px;margin:0 auto}
+.traje-painel img{width:100%;max-width:300px;max-height:480px;object-fit:contain;justify-self:center;background:#fff;border-radius:20px;padding:18px;box-shadow:0 20px 40px -24px rgba(42,55,99,.35);outline:1px solid rgba(184,137,58,.5);outline-offset:-8px}
+.traje-card{background:var(--ceu);border-radius:8px;padding:clamp(26px,4vw,40px);outline:1px solid rgba(184,137,58,.7);outline-offset:-12px}
+.traje-card h3{margin:0 0 4px;font:400 clamp(40px,5vw,52px)/1.1 Violeta,cursive;background:var(--ouro-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.1em}
+.traje-card ul{margin:10px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:20px}
+.aviso-azul{max-width:760px;margin:34px auto 0;display:flex;align-items:center;gap:18px;background:#fff;border:1px solid rgba(184,137,58,.6);border-radius:18px;padding:18px 22px}
+.aviso-azul p{margin:0;font-size:20px;color:var(--marinho)}
+.amostra{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--ceu),var(--azul) 60%,var(--marinho));box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(184,137,58,.7)}
+@media(prefers-reduced-motion:no-preference){.traje-painel:not([hidden]){animation:entra .45s ease both}}
+@media(max-width:680px){.traje-painel{grid-template-columns:minmax(0,1fr)}.traje-painel img{max-width:220px;max-height:340px}}
+@media(max-width:760px){.infos{grid-template-columns:minmax(0,1fr);gap:18px}.local{grid-template-columns:minmax(0,1fr);text-align:center}.btns{justify-content:center}}
+
+/* confirmação */
+.rsvp{background:var(--marinho) url(img/p-relogios.webp) center/900px;text-align:center}
+.rsvp::before{content:"";position:absolute;inset:0;background:rgba(42,55,99,.9)}
+.rsvp-card{max-width:760px;margin:0 auto;background:#fff;border-radius:10px;padding:clamp(34px,6vw,60px) clamp(18px,5vw,56px);position:relative;outline:1px solid rgba(184,137,58,.7);outline-offset:-12px;box-shadow:0 30px 70px -20px rgba(0,0,0,.4)}
+.rsvp-card .mono{width:110px;margin:0 auto 4px}
+.rsvp-card .rel{position:absolute;right:-30px;top:-40px;width:120px;opacity:.9;pointer-events:none}
+@media(max-width:600px){.rsvp-card .rel{width:76px;right:-8px;top:-30px}}
+.prazo-rsvp{margin:-8px 0 26px;font-size:19px;color:var(--marinho)}
+.rv{max-width:620px;margin:0 auto;text-align:left;color:#2A3763}
+.rv form,.rv-bloco{display:flex;flex-direction:column;gap:12px}
+.rv form{gap:22px}
+.rv-campo{display:flex;flex-direction:column;gap:7px;border:0;margin:0;padding:0;min-width:0}
+.rv-campo label,.rv-campo legend,.rv-lab{font:400 14px Royalford,Georgia,serif;letter-spacing:.14em;color:#1B6391;padding:0;text-transform:uppercase}
+.rv input[type=text],.rv input:not([type]),.rv input[type=number]{font:19px Royalford,Georgia,serif;color:#2A3763;background:#fff;border:1px solid #cfe0e8;border-radius:12px;padding:0 14px;height:52px;width:100%}
+.rv input::placeholder{color:#8aa3b6}
+.rv input:focus{outline:none;border-color:#1B6391;box-shadow:0 0 0 3px rgba(27,99,145,.15)}
+.rv-g{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;gap:8px;align-items:center}
+.rv-g.so{grid-template-columns:minmax(0,1fr) 96px}
+.rv-rem{border:0;background:none;color:#1B6391;font-size:26px;line-height:1;cursor:pointer;height:52px;border-radius:10px}
+.rv-hint{margin:0;font:italic 16px/1.45 Royalford,Georgia,serif;color:#4f6a86}
+.rv-cri{background:#f3f8fa;border:1px solid #dbe8ee;border-radius:14px;padding:14px 16px}
+.rv-check{display:flex!important;gap:10px;align-items:flex-start;font:19px/1.35 Royalford,Georgia,serif!important;letter-spacing:0!important;color:#2A3763!important;cursor:pointer}
+.rv-check input{accent-color:#1B6391;width:20px;height:20px;margin-top:3px;flex:none}
+.rv-linha{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;margin-top:6px}
+.rv-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rv-opcoes label{font:19px Royalford,Georgia,serif;letter-spacing:0;color:#2A3763;display:flex;align-items:center;gap:10px;border:1px solid #cfe0e8;border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;min-height:52px}
+.rv-opcoes input{accent-color:#1B6391;width:18px;height:18px;flex:none}
+.rv-opcoes label:has(input:checked){border-color:#1B6391;background:#eaf3f7}
+.rv-erro:empty{display:none}
+.rv-erro{margin:0;font:italic 18px Royalford,Georgia,serif;color:#a33a3a;text-align:center}
+.rv-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:99px;border:1px solid #c9a25a;background:linear-gradient(100deg,#B98A35 0%,#E9CF8E 35%,#B48535 60%,#DDBB6E 100%);color:#fff;text-shadow:0 1px 1px rgba(120,80,20,.35);font:400 16px Royalford,Georgia,serif;letter-spacing:.16em;text-decoration:none;cursor:pointer;align-self:center;text-transform:uppercase}
+.rv-btn:disabled{opacity:.6;cursor:wait}
+.rv-btn:focus-visible,.rv-mini:focus-visible,.rv-link:focus-visible,.rv-rem:focus-visible{outline:2px solid #1B6391;outline-offset:3px}
+.rv-mini{align-self:flex-start;border:1px solid #1B6391;background:#fff;color:#1B6391;border-radius:99px;padding:10px 18px;font:400 14px Royalford,Georgia,serif;letter-spacing:.12em;cursor:pointer;min-height:44px;text-transform:uppercase}
+.rv-ok,.rv-falha{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.rv-ok h3{margin:0;font:400 54px/1.1 Violeta,cursive;background:linear-gradient(100deg,#B98A35 0%,#E9CF8E 35%,#B48535 60%,#DDBB6E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.15em}
+.rv-ok p,.rv-falha p{margin:0;font-size:19px;color:#4f6a86}
+.rv-link{border:0;background:none;color:#1B6391;font:400 15px Royalford,Georgia,serif;letter-spacing:.12em;cursor:pointer;padding:10px;text-decoration:underline;text-underline-offset:4px;text-transform:uppercase}
+@media(max-width:520px){.rv-opcoes{grid-template-columns:minmax(0,1fr)}.rv-g{grid-template-columns:minmax(0,1fr) 92px 40px}.rv-g.so{grid-template-columns:minmax(0,1fr) 92px}.rv-linha{grid-template-columns:minmax(0,1fr) 90px}}
+
+/* galeria */
+.galeria-sec{background:#fff url(img/p-carruagens.webp) center/900px}
+.galeria-sec::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.88)}
+.previa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.previa button{aspect-ratio:3/4}
+.previa button:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.foto-btn{all:unset;box-sizing:border-box;display:block;position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--ceu);box-shadow:0 14px 30px -18px rgba(42,55,99,.5)}
+.foto-btn img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.foto-btn:hover img{transform:scale(1.05)}
+.foto-btn:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.g-meta{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;pointer-events:none}
+.g-meta span{display:inline-flex;align-items:center;gap:5px;font:400 14px Royalford,Georgia,serif;color:var(--marinho);background:rgba(255,255,255,.92);padding:3px 10px;border-radius:99px}
+.g-meta svg{width:13px;height:13px;color:var(--azul)}
+.mosaico{columns:3 260px;column-gap:14px}
+.mosaico .foto-btn{margin:0 0 14px;break-inside:avoid}
+.mosaico img{height:auto}
+@media(max-width:700px){.previa{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mosaico{columns:2 140px;column-gap:10px}.mosaico .foto-btn{margin-bottom:10px}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(20,30,60,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb-box{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);width:min(1100px,100%);height:min(86svh,760px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lb-foto{position:relative;background:#16203d;display:flex;align-items:center;justify-content:center;min-height:0}
+.lb-foto img{max-width:100%;max-height:100%;object-fit:contain}
+.lb-nav{all:unset;position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--azul);font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.lb-nav:focus-visible,.lb-x:focus-visible,.curtir:focus-visible{outline:2px solid var(--ouro)}
+.lb-nav.ant{left:12px}.lb-nav.prox{right:12px}
+.lb-painel{display:flex;flex-direction:column;min-height:0;background:var(--papel)}
+.lb-topo{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--linha);background:#fff}
+.lb-topo img{width:46px}
+.lb-nome{flex:1;font:400 17px Royalford,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.lb-nome small{display:block;font:italic 400 15px Royalford,Georgia,serif;color:var(--suave);letter-spacing:0}
+.lb-x{all:unset;width:44px;height:44px;display:grid;place-items:center;font-size:30px;color:var(--azul);cursor:pointer;border-radius:50%}
+.lb-acoes{padding:8px 16px;border-bottom:1px solid var(--linha);background:#fff}
+.curtir{all:unset;display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:var(--azul);font-weight:600;font-size:18px;min-height:44px;border-radius:8px}
+.curtir svg{width:28px;height:28px;fill:none;stroke:var(--azul);stroke-width:1.8}
+.curtir[aria-pressed=true] svg{fill:var(--azul)}
+.curtir.pulsa svg{animation:pulsa .4s ease}
+@keyframes pulsa{50%{transform:scale(1.35)}}
+.lb-coms{list-style:none;margin:0;padding:14px 16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px;min-height:80px}
+.lb-coms li{font-size:18px;line-height:1.45;overflow-wrap:anywhere;background:#fff;border:1px solid var(--linha);border-radius:4px 14px 14px 14px;padding:8px 12px}
+.lb-coms li b{font:400 15px Royalford,Georgia,serif;letter-spacing:.04em;margin-right:6px;color:var(--azul);text-transform:uppercase}
+.lb-coms li.vazio{font-style:italic;color:var(--suave);background:none;border:0;padding:0}
+.lb-form{display:flex;flex-direction:column;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--linha);background:#fff}
+.lb-form input{font:18px Royalford,Georgia,serif;color:var(--marinho);background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;width:100%}
+.lb-form input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(27,99,145,.15)}
+.lb-linha{display:flex;gap:8px}.lb-linha .btn{flex:none;padding:10px 18px}
+@media(max-width:760px){.lb{padding:0}.lb-box{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,48%) minmax(0,1fr);height:100svh;border-radius:0}}
+
+/* presentes */
+.presentes{background:var(--ceu) url(img/p-floral.webp) center/1000px}
+.presentes::before{content:"";position:absolute;inset:0;background:rgba(199,223,233,.55)}
+.presente-card{max-width:760px;margin:0 auto;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:28px;padding:clamp(28px,5vw,48px);text-align:center;box-shadow:0 30px 60px -30px rgba(42,55,99,.4);position:relative;overflow:hidden}
+.presente-card .sap{width:70px;margin:0 auto 6px;transition:transform .5s}
+.presente-card:hover .sap{transform:rotate(-6deg) translateY(-4px)}
+
+/* páginas */
+.pagina{position:fixed;inset:0;z-index:80;background:var(--papel);overflow-y:auto;overscroll-behavior:contain}
+.pg-barra{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:rgba(246,250,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.pg-barra img{height:40px;width:auto}
+.pg-voltar{all:unset;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;font:400 15px Royalford,Georgia,serif;letter-spacing:.14em;color:var(--azul);cursor:pointer;border-radius:8px;text-transform:uppercase}
+.pg-voltar svg{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.pagina:not([hidden]){animation:entra .45s cubic-bezier(.2,.7,.2,1) both}@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+.pg-pres{background:linear-gradient(rgba(246,250,252,.78),rgba(246,250,252,.78)),url(img/p-renda.webp) center/1000px var(--papel)}
+.prefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:940px;margin:0 auto}
+.pref{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:24px 26px}
+.pref h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:400 24px Royalford,Georgia,serif;letter-spacing:.04em;color:var(--marinho);text-transform:uppercase}
+.pref h3 img{height:40px;width:auto}
+.pl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px dashed var(--linha);font-size:19px}
+.pl span{font-style:italic;color:var(--suave)}
+.pl b{font-weight:600;color:var(--azul);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:6px 0 0;padding:0}
+.chips li{padding:5px 14px;border-radius:99px;background:var(--papel);border:1px solid var(--linha);font-size:17px;color:var(--marinho)}
+.pref.full{grid-column:1/-1}
+.pix{max-width:940px;margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--marinho) url(img/p-relogios.webp) center/700px;border-radius:24px;padding:26px 30px;color:#e7f0f5;position:relative;overflow:hidden}
+.pix::before{content:"";position:absolute;inset:0;background:rgba(42,55,99,.9)}
+.pix>*{position:relative}
+.pix .label{color:#9fc3d8}
+.pix p{margin:2px 0;font-style:italic;color:#c9dbe6}
+.pix .chave{font:400 clamp(26px,3.4vw,34px) Royalford,Georgia,serif;color:#fff;white-space:nowrap;margin:4px 0}
+@media(max-width:700px){.prefs{grid-template-columns:minmax(0,1fr)}}
+
+/* música */
+.player{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid rgba(184,137,58,.7);border-radius:99px;padding:6px 16px 6px 6px;box-shadow:0 12px 34px -10px rgba(42,55,99,.4);max-width:calc(100% - 32px);transition:opacity .4s}
+.player button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--azul);color:#fff;display:grid;place-items:center;cursor:pointer}
+.player button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.player button svg{width:16px;height:16px;fill:currentColor}
+.player .faixa{display:flex;flex-direction:column;gap:5px;min-width:0}
+.player .nome{display:flex;align-items:center;gap:6px;font:400 13px Royalford,Georgia,serif;letter-spacing:.06em;color:var(--marinho);white-space:nowrap;overflow:hidden;text-transform:uppercase}
+.player .barra{height:3px;border-radius:3px;background:var(--ceu);overflow:hidden;width:140px;max-width:100%}
+.player .barra i{display:block;height:100%;width:0;background:var(--ouro)}
+.eq{display:none;gap:2px;align-items:flex-end;height:11px}
+.player.tocando .eq{display:inline-flex}
+.eq b{width:2px;background:var(--ouro);animation:eq 1s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:-.3s}.eq b:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:3px}50%{height:11px}}
+.abertura:not(.sai)~.player{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.eq b{animation:none;height:7px}}
+
+/* rodapé */
+footer{background:var(--ceu);text-align:center;padding:64px 20px 48px;position:relative;overflow:hidden}
+footer>*{position:relative}
+footer .logo{width:min(440px,86vw);margin:0 auto 10px}
+footer p{margin:4px 0;color:var(--suave)}
+footer a{color:var(--azul);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 30px;opacity:0;z-index:120;background:var(--marinho);color:#fff;padding:12px 22px;border-radius:99px;font-size:17px;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;translate:-50% 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.cena,.mapa .carro{animation:none!important}.foto-btn img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="abertura" id="abertura" role="dialog" aria-label="Abrir convite">
+  <div class="ab-wrap">
+    <p class="ab-frase">À meia-noite, a magia apenas começa.</p>
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-carta"><img class="m" src="img/mono.webp" alt=""><img class="l" src="img/logo.webp" alt="Bruna Cristina · XV anos"><small>27 · 02 · 2027</small></div>
+      <div class="env-frente-w"><div class="env-frente papel"></div></div>
+      <div class="env-aba-w"><div class="env-aba papel"></div></div>
+      <svg class="env-cordas" viewBox="0 0 300 212" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#fbfaf6" stroke-width="1.7" stroke-linecap="round">
+        <path d="M118 0 C126 50 140 92 148 128 C153 150 150 180 141 212" vector-effect="non-scaling-stroke"/>
+        <path d="M128 0 C134 50 144 92 150 128 C155 152 154 182 149 212" vector-effect="non-scaling-stroke"/>
+        <path d="M138 0 C142 52 148 92 152 128 C156 154 158 184 157 212" vector-effect="non-scaling-stroke"/>
+        <path d="M148 0 C150 52 153 94 154 128 C157 156 162 186 165 212" vector-effect="non-scaling-stroke"/>
+        <path d="M158 0 C158 54 157 96 156 128 C158 158 166 188 173 212" vector-effect="non-scaling-stroke"/>
+        <path d="M152 130 C178 128 196 140 214 150 C224 156 232 158 240 157" vector-effect="non-scaling-stroke"/>
+        <path d="M154 132 C176 138 190 152 200 168 C205 176 210 180 216 182" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <button class="env-lacre" type="button" id="abrirConvite" aria-label="Abrir convite"><img src="img/mono.webp" alt=""></button>
+    </div>
+    <p class="ab-dica">Toque no lacre para abrir</p>
+  </div>
+</div>
+
+<nav id="nav" aria-label="Seções"><div class="in">
+  <img class="mono" src="img/mono.webp" alt="BC">
+  <ul><li><a href="#filme">Filme</a></li><li><a href="#bruna">A Bruna</a></li><li><a href="#festa">A festa</a></li><li><a href="#confirmar">Confirmar</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#recados">Recados</a></li><li><a href="#presentes">Presentes</a></li></ul>
+</div></nav>
+
+<header class="capa" id="inicio">
+  <div class="capa-foto"><img src="img/capa.webp" alt="Bruna Cristina de coroa, em retrato de perfil"></div>
+  <img class="cena relogio" data-p=".12" src="img/relogio.webp" alt="">
+  <img class="cena passaro" data-p=".25" src="img/passaro.webp" alt="">
+  <canvas id="poeira" aria-hidden="true"></canvas>
+  <div class="capa-txt">
+    <img class="mono" src="img/mono.webp" alt="">
+    <h1 style="margin:0"><img class="logo" src="img/logo.webp" alt="Bruna Cristina · XV anos"></h1>
+    <p class="frase">À meia-noite, a magia apenas começa.</p>
+    <div class="data"><i></i>27 · 02 · 2027<i></i></div>
+    <div class="contagem" aria-label="Contagem regressiva">
+      <div><b id="cd">0</b><span>dias</span></div><div><b id="ch">00</b><span>horas</span></div><div><b id="cm">00</b><span>min</span></div><div><b id="cs">00</b><span>seg</span></div>
+    </div>
+    <p class="aviso-dia" id="avisoDia" hidden></p>
+    <a class="btn" href="#festa" id="btnDetalhes">Ver detalhes da festa</a>
+  </div>
+</header>
+
+<section class="band filme" id="filme">
+  <div class="wrap center">
+    <span class="label">Save the date</span>
+    <h2 class="titulo">O filme do pré-debut</h2>
+    <p class="lead">Castelo, coroa e muito brilho. Dê o play com som.</p>
+    <div class="moldura reveal">
+      <img class="rel" src="img/relogio.webp" alt="">
+      <div class="video-wrap">
+        <video id="filmeV" src="filme.mp4" poster="img/capa-filme.webp" controls playsinline preload="none"></video>
+        <button class="video-capa" type="button" id="playFilme" aria-label="Assistir ao filme do pré-debut"><img src="img/capa-filme.webp" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="txt">Assistir ao filme</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" id="bruna" style="margin-top:clamp(40px,6vw,64px)">
+    <button class="teaser reveal" type="button" id="abrirBruna" aria-haspopup="dialog">
+      <span class="teaser-foto"><img src="img/bruna-perfil.webp" alt="Bruna Cristina de coroa, sorrindo no castelo"></span>
+      <span class="teaser-txt"><p>Uma nova fase em que os sonhos ganham novos significados.</p><span class="btn">Conheça a Bruna <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+    </button>
+  </div>
+</section>
+
+<section class="band festa" id="festa">
+  <div class="wrap">
+    <div class="center"><span class="label">Informações</span><h2 class="titulo">A festa</h2><div class="divisor"><img src="img/mono.webp" alt=""></div></div>
+    <div class="convite reveal">
+      <img class="bg-rel" src="img/relogio.webp" alt="">
+      <div class="infos">
+        <div class="info"><span class="label">Data</span><strong>27 de fevereiro</strong><small>Sábado · 2027</small></div>
+        <div class="info"><span class="label">Horário</span><strong id="fHora">21h30</strong><small>Início da celebração</small></div>
+      </div>
+      <div class="local">
+        <div>
+          <span class="label">Localização</span>
+          <h3 id="fLocal"></h3>
+          <p id="fEnd"></p>
+          <div class="btns">
+            <a class="btn" id="bMaps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google Maps</a>
+            <a class="btn vazado" id="bWaze" target="_blank" rel="noopener">Waze</a>
+            <a class="btn vazado" id="bCal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Salvar na agenda</a>
+          </div>
+        </div>
+        <div class="mapa" id="mapa"></div>
+      </div>
+      <div class="center" style="margin-top:30px"><button class="btn ouro" type="button" id="abrirInfo" aria-haspopup="dialog">Mais informações
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rsvp" id="confirmar">
+  <div class="wrap">
+    <div class="rsvp-card reveal">
+      <img class="rel" src="img/relogio.webp" alt="">
+      <img class="mono" src="img/mono.webp" alt="">
+      <span class="label">RSVP</span>
+      <h2 class="titulo">Confirme sua presença</h2>
+      <p class="lead">Sua confirmação ajuda a família a preparar cada detalhe dessa noite mágica.</p>
+      <p class="prazo-rsvp">Confirmação até <strong>27 de janeiro de 2027</strong>.</p>
+      <div class="rv">
+        <form id="rvForm" novalidate>
+          <div class="rv-campo">
+            <span class="rv-lab">Convidados incluídos neste convite</span>
+            <div id="rvGuests" class="rv-bloco"></div>
+            <button type="button" class="rv-mini" id="rvAdd">+ Adicionar outro convidado</button>
+            <p class="rv-hint">Informe o nome completo e a idade de cada convidado. Adicione apenas quem está incluso no seu convite individual.</p>
+          </div>
+          <div class="rv-campo rv-cri">
+            <label class="rv-check"><input type="checkbox" id="rvTemCri"> <span>Confirmar presença de uma criança incluída neste convite</span></label>
+            <p class="rv-hint">Válido apenas para a criança já incluída neste convite individual.</p>
+            <div id="rvCriBox" class="rv-linha" hidden>
+              <div class="rv-campo"><label for="rvCriNome">Nome da criança</label><input id="rvCriNome" autocomplete="off" placeholder="Nome completo da criança"></div>
+              <div class="rv-campo"><label for="rvCriIdade">Idade</label><input id="rvCriIdade" type="number" inputmode="numeric" min="0" max="17" placeholder="Idade"></div>
+            </div>
+          </div>
+          <fieldset class="rv-campo"><legend>Irá à festa?</legend>
+            <div class="rv-opcoes">
+              <label><input type="radio" name="rvVai" value="Sim"> Sim, estarei presente</label>
+              <label><input type="radio" name="rvVai" value="Não"> Não poderei ir</label>
+            </div>
+          </fieldset>
+          <p class="rv-erro" id="rvErro" role="alert"></p>
+          <button class="rv-btn" type="submit" id="rvEnviar">Enviar confirmação</button>
+        </form>
+        <div class="rv-ok" id="rvOk" hidden>
+          <h3 id="rvOkTit">Obrigada!</h3>
+          <p id="rvOkTxt">Sua confirmação foi registrada. Até a noite mágica!</p>
+          <button class="rv-link" type="button" id="rvNova">Enviar outra confirmação</button>
+        </div>
+        <div class="rv-falha" id="rvFalha" hidden>
+          <p>Não foi possível enviar por aqui. Confirme pela página oficial:</p>
+          <a class="rv-btn" href="https://byfestacomacarol.com.br/confirmacaopresencabrunacristina/" target="_blank" rel="noopener">Abrir página de confirmação</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band galeria-sec" id="galeria">
+  <div class="wrap">
+    <div class="center"><span class="label">Ensaio no castelo</span><h2 class="titulo">Galeria da Bruna</h2><div class="divisor"><img src="img/mono.webp" alt=""></div>
+    <p class="lead">Toque em uma foto para curtir e deixar um comentário.</p></div>
+    <div class="previa reveal" id="previa"></div>
+    <div class="center" style="margin-top:30px"><button class="btn" type="button" id="abrirGal" aria-haspopup="dialog">Acesse a galeria completa
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+
+<section class="band recado" id="recados">
+  <div class="wrap">
+    <div class="center"><span class="label">Com carinho</span><h2 class="titulo">Recados para a Bruna</h2><div class="divisor"><img src="img/mono.webp" alt=""></div></div>
+    <div class="mural-sec">
+      <form class="rec-form" id="recForm" novalidate>
+        <h3>Deixe seu recado</h3>
+        <label for="recNome">Seu nome</label><input id="recNome" maxlength="40" autocomplete="name" placeholder="Ex.: Tia Ana">
+        <label for="recMsg">Sua mensagem</label><textarea id="recMsg" maxlength="400" placeholder="Escreva um carinho para a Bruna"></textarea>
+        <p class="rec-erro" id="recErro" role="alert"></p>
+        <button class="btn" type="submit">Enviar recado</button>
+      </form>
+      <div class="mural" id="mural" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band presentes" id="presentes">
+  <div class="wrap">
+    <div class="presente-card reveal">
+      <img class="sap" src="img/laco.webp" alt="">
+      <h2 class="titulo">Sugestões de presentes</h2>
+      <p class="lead">Sua presença é o meu maior presente. Se quiser me mimar, separei algumas dicas com carinho.</p>
+      <button class="btn" type="button" id="abrirPres" aria-haspopup="dialog">Ver sugestões de presentes
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img class="logo" src="img/logo.webp" alt="Bruna Cristina · XV anos">
+  <p>27 de fevereiro de 2027 · Casa Bertolazzi – Cantareira</p>
+  <p style="margin-top:18px">Desenvolvido por <a href="https://www.instagram.com/festacomacarol/" target="_blank" rel="noopener">Festa com a Carol</a></p>
+  <p style="font-size:15px">Filme: ASA400 Produtora</p>
+</footer>
+
+<!-- página: galeria completa -->
+<div class="pagina" id="pagGal" role="dialog" aria-modal="true" aria-labelledby="pgTit" hidden>
+  <div class="pg-barra"><button type="button" class="pg-voltar" id="fecharGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar ao site</button><img src="img/mono.webp" alt="BC"></div>
+  <div class="band"><div class="wrap">
+    <div class="center"><span class="label">Ensaio no castelo</span><h2 class="titulo" id="pgTit">Galeria da Bruna</h2><div class="divisor"><img src="img/mono.webp" alt=""></div><p class="lead">Toque em uma foto para curtir e deixar um comentário.</p></div>
+    <div class="mosaico" id="mosaico"></div>
+  </div></div>
+</div>
+
+<!-- página: conheça a Bruna -->
+<div class="pagina pg-pres" id="pagBruna" role="dialog" aria-modal="true" aria-labelledby="pbTit" hidden>
+  <div class="pg-barra"><button type="button" class="pg-voltar" id="fecharBruna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar ao site</button><img src="img/mono.webp" alt="BC"></div>
+  <div class="band"><div class="wrap">
+    <div class="center"><h2 class="titulo" id="pbTit">Conheça a Bruna</h2><div class="divisor"><img src="img/mono.webp" alt=""></div></div>
+    <div class="sobre-grid">
+      <div class="arco"><div class="mold"><img src="fotos/11.webp" alt="Retrato da Bruna de coroa, diante dos vitrais do castelo"></div><img class="rel" src="img/relogio.webp" alt=""></div>
+      <div class="sobre-txt">
+        <p class="abre">Existem momentos que parecem nascer de um sonho: delicados, luminosos e feitos para ficar para sempre na memória.</p>
+        <p>Os 15 anos da Bruna abrem um novo capítulo, cheio de escolhas, descobertas e sonhos que começam a ganhar forma. Inspirada no universo encantado da Cinderela, sua festa fala de transformação, de esperança e da coragem de acreditar nos próprios sonhos.</p>
+        <p>O castelo representa os sonhos que ela começa a construir, a carruagem é o caminho até novas descobertas e o relógio lembra que alguns instantes são tão especiais que merecem ser eternizados.</p>
+        <p>Uma noite pensada para que a Bruna brilhe com a própria luz e viva a beleza de ser a protagonista da sua história.</p>
+        <div class="amores"><span>Sonhos</span><span>Magia</span><span>Brilho</span><span>Delicadeza</span></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- página: mais informações -->
+<div class="pagina pg-pres" id="pagInfo" role="dialog" aria-modal="true" aria-labelledby="piTit" hidden>
+  <div class="pg-barra"><button type="button" class="pg-voltar" id="fecharInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar ao site</button><img src="img/mono.webp" alt="BC"></div>
+  <div class="band"><div class="wrap">
+    <div class="center"><span class="label">Mais informações</span><h2 class="titulo" id="piTit">Dress code</h2><div class="divisor"><img src="img/mono.webp" alt=""></div><p class="lead">Traje de gala: uma noite de conto de fadas pede elegância.</p></div>
+    <div class="seletor" id="seletor" role="tablist" aria-label="Escolha o traje">
+      <span class="pilula" aria-hidden="true"></span>
+      <button type="button" role="tab" id="tabElas" aria-selected="true" aria-controls="trajeElas">Para elas</button>
+      <button type="button" role="tab" id="tabEles" aria-selected="false" aria-controls="trajeEles">Para eles</button>
+    </div>
+    <div class="traje-painel" id="trajeElas" role="tabpanel" aria-labelledby="tabElas">
+      <img src="img/traje-elas.webp" alt="Ilustração de vestido longo rosé com sandália de salto">
+      <div class="traje-card"><h3>Para elas</h3><ul><li>Vestido longo, em tecidos nobres e fluidos</li><li>Brilhos e bordados são muito bem-vindos</li><li>Sandália ou sapato de salto elegante</li><li>Evite tons de azul</li></ul></div>
+    </div>
+    <div class="traje-painel" id="trajeEles" role="tabpanel" aria-labelledby="tabEles" hidden>
+      <img src="img/traje-eles.webp" alt="Ilustração de terno escuro com gravata rosé e sapato social">
+      <div class="traje-card"><h3>Para eles</h3><ul><li>Terno escuro ou smoking</li><li>Camisa social com gravata ou gravata-borboleta</li><li>Sapato social</li><li>Evite gravatas e acessórios azuis</li></ul></div>
+    </div>
+    <div class="aviso-azul"><span class="amostra" aria-hidden="true"></span><p><strong>A cor azul é exclusiva da debutante.</strong> Pedimos, com carinho, que os convidados evitem qualquer tom de azul.</p></div>
+  </div></div>
+</div>
+
+<!-- página: presentes -->
+<div class="pagina pg-pres" id="pagPres" role="dialog" aria-modal="true" aria-labelledby="ppTit" hidden>
+  <div class="pg-barra"><button type="button" class="pg-voltar" id="fecharPres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar ao site</button><img src="img/mono.webp" alt="BC"></div>
+  <div class="band"><div class="wrap">
+    <div class="center"><h2 class="titulo" id="ppTit">Sugestões de presentes</h2><div class="divisor"><img src="img/mono.webp" alt=""></div><p class="lead">Muito obrigada pelo carinho! Sua presença fará minha noite ainda mais mágica.</p></div>
+    <div class="prefs">
+      <article class="pref"><h3><img src="img/laco.webp" alt="">Roupas e calçados</h3><div class="pl"><span>Blusas, vestidos e tops</span><b>M</b></div><div class="pl"><span>Calça e short</span><b>38</b></div><div class="pl"><span>Calçados</span><b>38</b></div></article>
+      <article class="pref"><h3><img src="img/relogio.webp" alt="">Joias e acessórios</h3><div class="pl"><span>Aro do anel</span><b>17</b></div><div class="pl"><span>Acessórios</span><b>Dourados e prateados</b></div></article>
+      <article class="pref"><h3><img src="img/passaro.webp" alt="">Perfumes</h3><div class="pl"><span>Tipos que gosta</span></div><ul class="chips" id="perf"></ul></article>
+      <article class="pref"><h3><img src="img/mono.webp" alt="">Ama makes</h3></article>
+      <article class="pref full"><h3><img src="img/carruagem.webp" alt="">Lojas favoritas</h3><ul class="chips" id="lojas"></ul></article>
+    </div>
+    <div class="pix">
+      <div><span class="label">Pix</span><p>Aceito Pix, mas também gosto de presentes!</p><div class="chave" id="pixKey">11 94067-9087</div><p>Chave celular · Bruna Cristina Leme Campos</p></div>
+      <button class="btn ouro" type="button" id="copyPix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar chave Pix</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto da galeria">
+  <div class="lb-box">
+    <div class="lb-foto"><img id="lbI" alt="">
+      <button class="lb-nav ant" id="lbP" type="button" aria-label="Foto anterior">‹</button>
+      <button class="lb-nav prox" id="lbN" type="button" aria-label="Próxima foto">›</button>
+    </div>
+    <div class="lb-painel">
+      <div class="lb-topo"><img src="img/mono.webp" alt=""><div class="lb-nome">Bruna Cristina · XV<small id="lbC"></small></div><button class="lb-x" id="lbX" type="button" aria-label="Fechar">×</button></div>
+      <div class="lb-acoes"><button type="button" class="curtir" id="lbLike" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg><span id="lbLikes">0 curtidas</span></button></div>
+      <ul class="lb-coms" id="lbComs"></ul>
+      <form class="lb-form" id="lbForm" novalidate>
+        <input id="lbAutor" placeholder="Seu nome" maxlength="40" autocomplete="name" aria-label="Seu nome">
+        <div class="lb-linha"><input id="lbTexto" placeholder="Escreva um comentário…" maxlength="300" aria-label="Comentário"><button class="btn" type="submit">Enviar</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="player" id="player">
+  <button type="button" id="play" aria-label="Tocar música"><svg viewBox="0 0 24 24" id="ico"><path d="M7 4l13 8-13 8z"/></svg></button>
+  <div class="faixa"><span class="nome">Young and Beautiful · Lana Del Rey <span class="eq" aria-hidden="true"><b></b><b></b><b></b></span></span><span class="barra"><i id="prog"></i></span></div>
+  <audio id="audio" src="audio/musica.mp3" preload="auto" loop></audio>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ======= DADOS DA FESTA (edite aqui) ======= */
+const FESTA = {
+  local: "Casa Bertolazzi – Cantareira",
+  endereco: "Av. Nova Cantareira, 4635 · Barro Branco · São Paulo/SP",
+  busca: "Casa Bertolazzi, Av. Nova Cantareira, 4635, Barro Branco, São Paulo - SP",
+  inicio: "2027-02-27T21:30:00-03:00",
+  duracaoHoras: 6
+};
+/* =========================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
+const trava = on => document.documentElement.style.overflow = on ? 'hidden' : '';
+
+/* música */
+const audio = $('audio'), player = $('player'), ico = $('ico');
+const PLAY = '<path d="M7 4l13 8-13 8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+audio.volume = .7;
+const estado = () => { const on = !audio.paused; player.classList.toggle('tocando', on); ico.innerHTML = on ? PAUSE : PLAY; $('play').setAttribute('aria-label', on ? 'Pausar música' : 'Tocar música'); };
+let fadeId = 0;
+const tocar = async (fade = true) => {
+  const alvoVol = .7;
+  if (fade) audio.volume = 0;
+  try { await audio.play(); } catch (e) {}
+  estado();
+  if (!fade) { audio.volume = alvoVol; return; }
+  const id = ++fadeId, t0 = performance.now();
+  const passo = t => { if (id !== fadeId) return; const k = Math.min(1, (t - t0) / 3500); audio.volume = alvoVol * k * k; if (k < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+};
+$('play').addEventListener('click', () => { audio.paused ? tocar(false) : audio.pause(); });
+['play','pause'].forEach(ev => audio.addEventListener(ev, estado));
+audio.addEventListener('timeupdate', () => { if (audio.duration) $('prog').style.width = (audio.currentTime / audio.duration * 100) + '%'; });
+document.querySelectorAll('video[controls]').forEach(v => v.addEventListener('play', () => audio.pause()));
+
+/* abertura */
+trava(true);
+$('abrirConvite').addEventListener('click', e => {
+  const env = $('env'); if (env.classList.contains('aberto')) return;
+  tocar();
+  env.classList.add('aberto');
+  const r = e.currentTarget.getBoundingClientRect();
+  const t = reduz ? 0 : 1;
+  setTimeout(() => env.classList.add('atras'), 380 * t);
+  setTimeout(() => burst(r.left + r.width / 2, r.top - 40, 80), 900 * t);
+  setTimeout(() => { $('abertura').classList.add('sai'); trava(false); }, 2100 * t);
+  setTimeout(() => $('abertura').hidden = true, 3000 * t + 50);
+});
+
+/* nav */
+const nav = $('nav');
+const links = [...nav.querySelectorAll('a')];
+const onScroll = () => {
+  nav.classList.toggle('solid', scrollY > innerHeight * 0.5);
+  if (!reduz) document.querySelectorAll('.cena').forEach(el => el.style.transform = `translateY(${scrollY * +el.dataset.p}px)`);
+};
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const ioNav = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s => ioNav.observe(s));
+
+/* contagem */
+const alvo = new Date(FESTA.inicio).getTime();
+const setN = (id, v) => { const el = $(id); if (el.textContent !== v) { el.textContent = v; if (!reduz) { el.classList.remove('tic'); void el.offsetWidth; el.classList.add('tic'); } } };
+const tick = () => {
+  const d = Math.max(0, alvo - Date.now()) / 1000;
+  setN('cd', String(Math.floor(d / 86400))); setN('ch', String(Math.floor(d % 86400 / 3600)).padStart(2,'0'));
+  setN('cm', String(Math.floor(d % 3600 / 60)).padStart(2,'0')); setN('cs', String(Math.floor(d % 60)).padStart(2,'0'));
+};
+tick(); setInterval(tick, 1000);
+
+/* poeira dourada */
+const cv = $('poeira'), ctx = cv.getContext('2d');
+let W = 0, H = 0, parts = [];
+const fit = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+const roCv = new ResizeObserver(fit); roCv.observe(cv);
+const cores = ['#E9CF8E','#D8B66B','#ffffff','#B98A35'];
+const nova = (x, y, burstMode) => ({x, y, vx:(Math.random() - .5) * (burstMode ? 6 : 1), vy:(Math.random() - (burstMode ? .5 : .9)) * (burstMode ? 6 : 1.2), r:Math.random() * 2.4 + .6, a:1, c:cores[Math.random() * 4 | 0], s:Math.random() < .3});
+function burst(x, y, n) { if (reduz) return; const r = cv.getBoundingClientRect(); for (let i = 0; i < n; i++) parts.push(nova(x - r.left, y - r.top, true)); }
+for (let i = 0; i < 40; i++) { const p = nova(Math.random() * innerWidth, Math.random() * innerHeight, false); p.a = Math.random(); parts.push(p); }
+const capa = document.querySelector('.capa');
+capa.addEventListener('pointermove', e => { if (reduz) return; const r = cv.getBoundingClientRect(); for (let i = 0; i < 2; i++) parts.push(nova(e.clientX - r.left, e.clientY - r.top, false)); });
+capa.addEventListener('click', e => burst(e.clientX, e.clientY, 24));
+const star = (x, y, r) => { ctx.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .35 : r * 2.2, an = i * Math.PI / 4; ctx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); };
+const loop = () => {
+  ctx.clearRect(0, 0, W, H);
+  if (parts.length < 40 && Math.random() < .3) { const p = nova(Math.random() * W, H + 10, false); parts.push(p); }
+  parts = parts.filter(p => p.a > .02 && p.y > -20);
+  for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vy += .005; p.a -= .006; ctx.globalAlpha = Math.max(0, p.a); ctx.fillStyle = p.c; if (p.s) star(p.x, p.y, p.r); else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); } }
+  ctx.globalAlpha = 1; requestAnimationFrame(loop);
+};
+if (!reduz) requestAnimationFrame(loop);
+
+/* festa e mapa */
+$('fLocal').textContent = FESTA.local; $('fEnd').textContent = FESTA.endereco;
+const q = encodeURIComponent(FESTA.busca);
+$('bMaps').href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+$('bWaze').href = 'https://waze.com/ul?navigate=yes&q=' + q;
+const fmt = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, '');
+$('bCal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('XV anos da Bruna Cristina') + '&dates=' + fmt(alvo) + '/' + fmt(alvo + FESTA.duracaoHoras * 36e5) + '&location=' + q + '&details=' + encodeURIComponent('Traje de gala. À meia-noite, a magia apenas começa.');
+const sandbox = /claude|anthropic/i.test(location.hostname) || location.protocol === 'file:';
+if (!sandbox) $('mapa').innerHTML = `<iframe loading="lazy" title="Mapa da Casa Bertolazzi" src="https://maps.google.com/maps?q=${q}&z=15&output=embed"></iframe>`;
+else $('mapa').innerHTML = `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="600" height="400" fill="#e6f0f5"/>
+  <path d="M0 260 C140 220 260 300 380 250 S560 170 600 190 V400 H0Z" fill="#d4e6d9" opacity=".7"/>
+  <path d="M-20 90 C120 60 220 140 340 100 S540 40 640 70" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <path d="M-20 90 C120 60 220 140 340 100 S540 40 640 70" stroke="#E9CF8E" stroke-width="3" fill="none" stroke-dasharray="10 12"/>
+  <path d="M300 -20 C290 120 330 220 280 420" stroke="#fff" stroke-width="16" fill="none"/>
+  <path d="M60 -20 L120 420M520 -20 L470 420" stroke="#cfe0e8" stroke-width="7" fill="none"/>
+  <g fill="#c7dfe9"><rect x="360" y="140" width="90" height="60" rx="8"/><rect x="120" y="150" width="70" height="50" rx="8"/><circle cx="460" cy="300" r="30"/></g></svg>
+  <img class="carro" src="img/carruagem.webp" alt="">
+  <a class="tag" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener"><b>${esc(FESTA.local)}</b>${esc(FESTA.endereco)} · toque para abrir o mapa</a>`;
+
+/* ====== FIREBASE (galeria e recados compartilhados no seu domínio) ====== */
+const FB_CFG = {
+  apiKey: "AIzaSyAtNXDsbUbcE0v3Mog0UdXEWuXWtHFFKsM",
+  authDomain: "insta-momentos-by-carol.firebaseapp.com",
+  projectId: "insta-momentos-by-carol",
+  storageBucket: "insta-momentos-by-carol.firebasestorage.app",
+  messagingSenderId: "305461265991",
+  appId: "1:305461265991:web:fd0e2755224057cf535362"
+};
+const EVENTO_ID = "bruna_cristina_xv_site";
+const SITE_URL = "https://byfestacomacarol.com.br/brunacristinaxv/";
+const FB_PRONTO = (async () => {
+  if (/claude|anthropic/i.test(location.hostname) || location.protocol === 'file:') return null;
+  try {
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000));
+    const [A, F] = await Promise.race([Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js')
+    ]), timeout]);
+    const app = A.initializeApp(FB_CFG, 'bruna15');
+    return {F, db: F.getFirestore(app)};
+  } catch (e) { console.warn('[firebase] indisponível, usando modo local', e); return null; }
+})();
+
+/* galeria com curtidas e comentários */
+const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const BUBBLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.4A8 8 0 1 1 21 12z"/></svg>';
+const ordem = [2,17,1,4,9,7,6,3,11,8,5,13,10,12,15,14,16];
+const FOTOS = ordem.map(n => 'f' + String(n).padStart(2,'0'));
+const src = f => 'fotos/' + f.slice(1) + '.webp';
+const mini = f => 'fotos/min/' + f.slice(1) + '.webp';
+const card = (f, i, grande) => `<button type="button" class="foto-btn" data-i="${i}" aria-label="Abrir foto ${i + 1}"><img src="${grande ? src(f) : mini(f)}" loading="lazy" decoding="async" alt="Bruna Cristina no ensaio de 15 anos, foto ${i + 1}"><span class="g-meta"><span>${HEART}<b data-likes="${f}">0</b></span><span>${BUBBLE}<b data-coms="${f}">0</b></span></span></button>`;
+$('previa').innerHTML = FOTOS.slice(0, 5).map((f, i) => card(f, i, i === 0)).join('');
+$('mosaico').innerHTML = FOTOS.map((f, i) => card(f, i, false)).join('');
+const lb = $('lb'), lbI = $('lbI');
+let cur = 0;
+/* estado: nLikes/nComs = contadores; mine = curtidas deste aparelho; coms = comentários carregados */
+const nLikes = {}, nComs = {}, mine = {}, coms = {};
+FOTOS.forEach(f => { nLikes[f] = 0; nComs[f] = 0; mine[f] = false; coms[f] = []; });
+let modo = 'local', cdb = null, meuId = 'eu', fbG = null, unsubComs = null;
+const LS = 'bruna15-galeria';
+const lerLocal = () => { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch { return {}; } };
+const salvarLocal = o => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch {} };
+const carregaLocal = () => { const o = lerLocal(); FOTOS.forEach(f => { mine[f] = !!(o.c && o.c[f]); nLikes[f] = mine[f] ? 1 : 0; coms[f] = (o.m && o.m[f]) || []; nComs[f] = coms[f].length; }); };
+carregaLocal();
+const contadores = () => FOTOS.forEach(f => {
+  document.querySelectorAll(`[data-likes="${f}"]`).forEach(el => el.textContent = Math.max(0, nLikes[f]));
+  document.querySelectorAll(`[data-coms="${f}"]`).forEach(el => el.textContent = Math.max(0, nComs[f]));
+});
+const painel = () => {
+  if (!lb.classList.contains('on')) return;
+  const f = FOTOS[cur], n = Math.max(0, nLikes[f]);
+  $('lbLike').setAttribute('aria-pressed', mine[f]);
+  $('lbLikes').textContent = n + (n === 1 ? ' curtida' : ' curtidas');
+  const ul = $('lbComs'); ul.innerHTML = '';
+  if (!coms[f].length) { const li = document.createElement('li'); li.className = 'vazio'; li.textContent = 'Seja o primeiro a comentar.'; ul.appendChild(li); }
+  coms[f].slice().sort((a, b) => a.ts - b.ts).forEach(c => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = c.n; li.append(b, document.createTextNode(c.t)); ul.appendChild(li); });
+  ul.scrollTop = ul.scrollHeight;
+};
+const render = () => { contadores(); painel(); };
+const ouvirComentarios = f => {
+  if (modo !== 'fb') return;
+  if (unsubComs) { unsubComs(); unsubComs = null; }
+  const {F, db} = fbG;
+  unsubComs = F.onSnapshot(F.query(F.collection(db, `eventos/${EVENTO_ID}/postagens/${f}/comentarios`), F.orderBy('data_envio', 'asc')), sn => {
+    coms[f] = sn.docs.map(x => { const v = x.data() || {}; return {n:String(v.nome || 'Convidado'), t:String(v.texto || ''), ts: v.data_envio && v.data_envio.toMillis ? v.data_envio.toMillis() : Date.now()}; });
+    render();
+  }, err => console.warn('[galeria] comentários', err));
+};
+const abrirFoto = i => { cur = (i + FOTOS.length) % FOTOS.length; lbI.src = src(FOTOS[cur]); lbI.alt = 'Foto ' + (cur + 1); $('lbC').textContent = 'Foto ' + (cur + 1) + ' de ' + FOTOS.length; lb.classList.add('on'); trava(true); ouvirComentarios(FOTOS[cur]); painel(); };
+const fecharFoto = () => { lb.classList.remove('on'); if (unsubComs) { unsubComs(); unsubComs = null; } if ($('pagGal').hidden && $('pagPres').hidden && $('pagInfo').hidden && $('pagBruna').hidden) trava(false); };
+document.addEventListener('click', e => { const b = e.target.closest('.foto-btn'); if (b) { abrirFoto(+b.dataset.i); $('lbX').focus(); } });
+$('lbP').onclick = () => abrirFoto(cur - 1); $('lbN').onclick = () => abrirFoto(cur + 1); $('lbX').onclick = fecharFoto;
+lb.addEventListener('click', e => { if (e.target === lb) fecharFoto(); });
+let tx = 0;
+lbI.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+lbI.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) abrirFoto(cur + (dx < 0 ? 1 : -1)); });
+const LSFB = 'bruna15-curtidas-fb';
+$('lbLike').addEventListener('click', async () => {
+  const f = FOTOS[cur], eu = mine[f], btn = $('lbLike');
+  btn.classList.remove('pulsa'); void btn.offsetWidth; if (!eu) btn.classList.add('pulsa');
+  if (modo === 'fb') {
+    mine[f] = !eu; nLikes[f] += eu ? -1 : 1; render();
+    try { const m = JSON.parse(localStorage.getItem(LSFB) || '{}'); m[f] = !eu; localStorage.setItem(LSFB, JSON.stringify(m)); } catch {}
+    try { const {F, db} = fbG; await F.updateDoc(F.doc(db, `eventos/${EVENTO_ID}/postagens`, f), {curtidas: F.increment(eu ? -1 : 1)}); }
+    catch (err) { console.warn(err); mine[f] = eu; nLikes[f] += eu ? 1 : -1; render(); toast('Não foi possível curtir agora.'); }
+  } else if (modo === 'claude') {
+    try { const ref = cdb.collection('curtidas').doc(f + '__' + meuId); eu ? await ref.delete() : await ref.set({foto:f, por:meuId, ts:Date.now()}); } catch { toast('Não foi possível curtir agora.'); }
+  } else {
+    mine[f] = !eu; nLikes[f] = mine[f] ? 1 : 0; const o = lerLocal(); o.c = o.c || {}; o.c[f] = !eu; salvarLocal(o); render();
+  }
+});
+$('lbForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const n = $('lbAutor').value.trim(), t = $('lbTexto').value.trim(), f = FOTOS[cur];
+  if (!n) { $('lbAutor').focus(); toast('Escreva seu nome para comentar.'); return; }
+  if (!t) { $('lbTexto').focus(); return; }
+  try { localStorage.setItem(LS + '-nome', n); } catch {}
+  const ts = Date.now();
+  if (modo === 'fb') {
+    try { const {F, db} = fbG;
+      await F.addDoc(F.collection(db, `eventos/${EVENTO_ID}/postagens/${f}/comentarios`), {nome:n, texto:t, data_envio:F.serverTimestamp()});
+      F.updateDoc(F.doc(db, `eventos/${EVENTO_ID}/postagens`, f), {total_comentarios: F.increment(1)}).catch(err => console.warn(err));
+    } catch (err) { console.warn(err); toast('Não foi possível enviar agora.'); return; }
+  } else if (modo === 'claude') {
+    try { await cdb.collection('comentarios').add({foto:f, nome:n, texto:t, ts, por:meuId}); } catch { toast('Não foi possível enviar agora.'); return; }
+  } else { coms[f].push({n, t, ts}); nComs[f] = coms[f].length; const o = lerLocal(); o.m = o.m || {}; o.m[f] = coms[f]; salvarLocal(o); render(); }
+  $('lbTexto').value = '';
+});
+try { const nm = localStorage.getItem(LS + '-nome'); if (nm) $('lbAutor').value = nm; } catch {}
+render();
+(async () => {
+  /* 1) Firebase (no seu domínio) */
+  const fb = await FB_PRONTO;
+  if (fb) {
+    fbG = fb; modo = 'fb';
+    const {F, db} = fb;
+    let m = {}; try { m = JSON.parse(localStorage.getItem(LSFB) || '{}'); } catch {}
+    FOTOS.forEach(f => { mine[f] = !!m[f]; nLikes[f] = 0; nComs[f] = 0; coms[f] = []; });
+    render();
+    let criou = false;
+    F.onSnapshot(F.collection(db, `eventos/${EVENTO_ID}/postagens`), async sn => {
+      const existe = new Set();
+      sn.docs.forEach(x => { const v = x.data() || {}; if (nLikes[x.id] !== undefined) { existe.add(x.id); nLikes[x.id] = +v.curtidas || 0; nComs[x.id] = +v.total_comentarios || 0; } });
+      render();
+      if (!criou && !sn.metadata.fromCache) {
+        criou = true;
+        for (const f of FOTOS) if (!existe.has(f)) {
+          try { const ref = F.doc(db, `eventos/${EVENTO_ID}/postagens`, f); const g = await F.getDoc(ref);
+            if (!g.exists()) await F.setDoc(ref, {url_imagem: SITE_URL + 'fotos/' + f.slice(1) + '.webp', curtidas:0, total_comentarios:0, data_envio:F.serverTimestamp()});
+          } catch (err) { console.warn('[galeria] criar', f, err); }
+        }
+      }
+    }, err => console.warn('[galeria]', err));
+    return;
+  }
+  /* 2) Banco do Claude (no link do Claude) */
+  try {
+    const d = await window.claude?.use?.('db'); const u = await window.claude?.use?.('user'); if (!d || !u) return;
+    const id = await u.id(); if (!id) return; cdb = d; meuId = id; modo = 'claude';
+    cdb.collection('curtidas').onSnapshot(sn => { const sets = {}; FOTOS.forEach(f => sets[f] = new Set()); sn.docs.forEach(x => { const v = x.data(); if (v && sets[v.foto]) sets[v.foto].add(v.por); }); FOTOS.forEach(f => { nLikes[f] = sets[f].size; mine[f] = sets[f].has(meuId); }); render(); });
+    cdb.collection('comentarios').orderBy('ts', 'asc').onSnapshot(sn => { FOTOS.forEach(f => coms[f] = []); sn.docs.forEach(x => { const v = x.data(); if (v && coms[v.foto]) coms[v.foto].push({n:String(v.nome || 'Convidado'), t:String(v.texto || ''), ts:+v.ts || 0}); }); FOTOS.forEach(f => nComs[f] = coms[f].length); render(); });
+  } catch {}
+})();
+
+/* filme com capa própria */
+$('playFilme').addEventListener('click', () => { const v = $('filmeV'); $('playFilme').hidden = true; v.play().catch(() => {}); });
+
+/* modo do site conforme a data (antes / no dia / depois da festa). Teste: ?modo=hoje ou ?modo=depois */
+{
+  const fim = alvo + FESTA.duracaoHoras * 36e5;
+  const forc = (location.search.match(/[?&]modo=(hoje|depois)/) || [])[1];
+  const agora = Date.now();
+  const fase = forc || (agora >= fim ? 'depois' : agora >= alvo ? 'hoje' : 'antes');
+  const aviso = $('avisoDia');
+  if (fase !== 'antes') {
+    document.querySelector('.contagem').hidden = true;
+    aviso.hidden = false;
+    aviso.innerHTML = fase === 'hoje'
+      ? '<span class="grande">É hoje!</span>A magia já começou. Te espero na Casa Bertolazzi.'
+      : '<span class="grande">Obrigada!</span>Por fazer parte da noite mais mágica da minha vida.';
+  }
+  if (fase === 'depois') {
+    const conf = $('confirmar'); if (conf) conf.hidden = true;
+    document.querySelectorAll('nav a[href="#confirmar"]').forEach(a => a.parentElement.remove());
+    $('btnDetalhes').textContent = 'Ver a galeria'; $('btnDetalhes').href = '#galeria';
+  }
+}
+
+/* páginas */
+const pagina = (pg, abrir, fechar) => {
+  $(abrir).addEventListener('click', () => { $(pg).hidden = false; $(pg).scrollTop = 0; trava(true); $(fechar).focus(); });
+  $(fechar).addEventListener('click', () => { $(pg).hidden = true; trava(false); $(abrir).focus(); });
+};
+pagina('pagGal', 'abrirGal', 'fecharGal');
+pagina('pagPres', 'abrirPres', 'fecharPres');
+pagina('pagInfo', 'abrirInfo', 'fecharInfo');
+pagina('pagBruna', 'abrirBruna', 'fecharBruna');
+document.querySelectorAll('#seletor button').forEach(b => b.addEventListener('click', () => {
+  const eles = b.id === 'tabEles';
+  $('seletor').classList.toggle('eles', eles);
+  $('tabElas').setAttribute('aria-selected', !eles); $('tabEles').setAttribute('aria-selected', eles);
+  $('trajeElas').hidden = eles; $('trajeEles').hidden = !eles;
+}));
+addEventListener('keydown', e => {
+  if (lb.classList.contains('on')) {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft') abrirFoto(cur - 1); else if (e.key === 'ArrowRight') abrirFoto(cur + 1); else if (e.key === 'Escape') fecharFoto();
+    return;
+  }
+  if (e.key === 'Escape') ['pagGal','pagPres','pagInfo','pagBruna'].forEach(p => { if (!$(p).hidden) { $(p).hidden = true; trava(false); } });
+});
+
+/* recados (mural) */
+{
+  const LSR = 'bruna15-recados';
+  let recs = [];
+  try { recs = JSON.parse(localStorage.getItem(LSR) || '[]'); } catch {}
+  let rdb = null, rfb = null;
+  const MAE = {n:'Mamãe', tag:'Recado da mamãe', t:'Bruna, feliz XV anos! Hoje é dia de celebrar você e esse seu jeito delicado e especial, que encanta quem tem a sorte de conviver com você. Que alegria ver você chegar a um momento tão bonito da sua vida! Essa nova fase vai ser incrível. Vai ter sonhos ganhando forma, novas amizades e muitas histórias que você ainda vai adorar contar. Que você tenha coragem para experimentar coisas novas, liberdade para mudar de ideia e tempo para descobrir, do seu jeito, o que te faz feliz. Aproveite muito o seu dia e todo o carinho de quem está aqui para celebrar com você. Que seus 15 anos fiquem na memória como o começo de uma fase linda!'};
+  const nota = r => {
+    const a = document.createElement('article'); a.className = 'nota';
+    const p = document.createElement('p'); p.textContent = '“' + r.t + '”';
+    const ft = document.createElement('div'); ft.className = 'nota-rod';
+    if (r.tag) { const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = r.tag; ft.appendChild(tg); }
+    const b = document.createElement('b'); b.textContent = r.n; ft.appendChild(b);
+    a.append(p); 
+    const mais = document.createElement('button'); mais.type = 'button'; mais.className = 'mais'; mais.textContent = 'Ler recado completo'; mais.hidden = true;
+    mais.addEventListener('click', () => { const ab = a.classList.toggle('aberta'); mais.textContent = ab ? 'Mostrar menos' : 'Ler recado completo'; });
+    a.append(mais, ft);
+    requestAnimationFrame(() => { if (p.scrollHeight > p.clientHeight + 2) mais.hidden = false; });
+    return a;
+  };
+  const desenha = () => {
+    const m = $('mural'); m.innerHTML = '';
+    m.appendChild(nota(MAE));
+    recs.slice().sort((a, b) => b.ts - a.ts).forEach(r => m.appendChild(nota(r)));
+  };
+  desenha();
+  $('recForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = $('recNome').value.trim(), t = $('recMsg').value.trim();
+    if (!n || !t) { $('recErro').textContent = 'Preencha seu nome e a mensagem.'; return; }
+    $('recErro').textContent = '';
+    const r = {n, t, ts: Date.now()};
+    if (rfb) { try { const {F, db} = rfb; await F.addDoc(F.collection(db, `eventos/${EVENTO_ID}/postagens/mural/comentarios`), {nome:n, texto:t, data_envio:F.serverTimestamp()}); } catch (err) { console.warn(err); toast('Não foi possível enviar agora.'); return; } }
+    else if (rdb) { try { await rdb.collection('recados').add({nome:n, texto:t, ts:r.ts}); } catch { toast('Não foi possível enviar agora.'); return; } }
+    else { recs.push(r); try { localStorage.setItem(LSR, JSON.stringify(recs)); } catch {} desenha(); }
+    $('recMsg').value = ''; toast('Recado enviado com carinho!');
+  });
+  (async () => { try {
+    const fb = await FB_PRONTO;
+    if (fb) {
+      rfb = fb; const {F, db} = fb; recs = []; desenha();
+      F.onSnapshot(F.query(F.collection(db, `eventos/${EVENTO_ID}/postagens/mural/comentarios`), F.orderBy('data_envio', 'desc')), sn => {
+        recs = sn.docs.map(x => { const v = x.data() || {}; return {n:String(v.nome || 'Convidado'), t:String(v.texto || ''), ts: v.data_envio && v.data_envio.toMillis ? v.data_envio.toMillis() : Date.now()}; });
+        desenha();
+      }, err => console.warn('[recados]', err));
+      return;
+    }
+    const d = await window.claude?.use?.('db'); const u = await window.claude?.use?.('user'); if (!d || !u) return;
+    if (!(await u.id())) return; rdb = d;
+    rdb.collection('recados').orderBy('ts', 'desc').onSnapshot(sn => { recs = sn.docs.map(x => { const v = x.data() || {}; return {n:String(v.nome || 'Convidado'), t:String(v.texto || ''), ts:+v.ts || 0}; }); desenha(); });
+  } catch {} })();
+}
+
+/* presentes */
+const perf = ['Doce','Floral','Frutado','Cítrico','Fresco','Amadeirado','Suave','Marcante'];
+const lojas = ['Chilli Beans','Cotton On','Farm','Garage','Granado','H&M','Hering',"L'Occitane",'Morana','Natura','NV','Océane','Plaka Acessórios','Riachuelo','Santa Lolla','Sephora','Schutz','Stanley','Track & Field','Vivara','Youcom','Zara'];
+$('perf').innerHTML = perf.map(p => `<li>${esc(p)}</li>`).join('');
+$('lojas').innerHTML = lojas.map(p => `<li>${esc(p)}</li>`).join('');
+$('copyPix').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('11940679087'); toast('Chave Pix copiada!'); }
+  catch { const r = document.createRange(); r.selectNodeContents($('pixKey')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Chave selecionada: 11 94067-9087'); }
+});
+
+{ /* ====== CONFIRMAÇÃO DE PRESENÇA → planilha (mesma da página do QR) ====== */
+const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxIDQeDiaFG2dOSVExEvUoi2IumX0yE8uha43L1B6x8fMGbllFJHn3AENqSIVTsT1i8/exec";
+const MAX_GUESTS = 8;
+const g = id => document.getElementById(id);
+const box = g('rvGuests');
+const sync = () => {
+  const rows = [...box.children];
+  rows.forEach(r => { r.classList.toggle('so', rows.length === 1); const b = r.querySelector('.rv-rem'); if (b) b.hidden = rows.length === 1; });
+  g('rvAdd').hidden = rows.length >= MAX_GUESTS;
+};
+const addGuest = () => {
+  if (box.children.length >= MAX_GUESTS) return;
+  const n = box.children.length + 1, r = document.createElement('div'); r.className = 'rv-g';
+  r.innerHTML = `<input class="rv-gn" autocomplete="off" placeholder="Nome completo" aria-label="Nome completo do convidado ${n}"><input class="rv-gi" type="number" inputmode="numeric" min="0" max="120" placeholder="Idade" aria-label="Idade do convidado ${n}"><button type="button" class="rv-rem" aria-label="Remover convidado">×</button>`;
+  r.querySelector('.rv-rem').addEventListener('click', () => { r.remove(); sync(); });
+  box.appendChild(r); sync();
+};
+addGuest();
+g('rvAdd').addEventListener('click', () => { addGuest(); box.lastElementChild.querySelector('.rv-gn').focus(); });
+g('rvTemCri').addEventListener('change', e => { g('rvCriBox').hidden = !e.target.checked; if (!e.target.checked) { g('rvCriNome').value = ''; g('rvCriIdade').value = ''; } });
+const f = g('rvForm');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const erro = m => g('rvErro').textContent = m;
+  const guests = [...box.children].map(r => ({ nome: r.querySelector('.rv-gn').value.trim(), idade: r.querySelector('.rv-gi').value.trim() }));
+  const vai = f.querySelector('[name=rvVai]:checked');
+  if (guests.some(x => !x.nome || x.idade === '')) { erro('Preencha o nome e a idade de cada convidado.'); return; }
+  const cri = g('rvTemCri').checked;
+  if (cri && (!g('rvCriNome').value.trim() || g('rvCriIdade').value.trim() === '')) { erro('Preencha o nome e a idade da criança.'); return; }
+  if (!vai) { erro('Informe se irá à festa.'); return; }
+  erro('');
+  const payload = { vaiFesta: vai.value, convidados: guests, crianca: cri ? { nome: g('rvCriNome').value.trim(), idade: g('rvCriIdade').value.trim() } : null, enviadoEm: new Date().toISOString() };
+  const btn = g('rvEnviar'); btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    await fetch(SHEET_WEBAPP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    g('rvOkTit').textContent = vai.value === 'Sim' ? 'Obrigada!' : 'Sentiremos sua falta';
+    g('rvOkTxt').textContent = vai.value === 'Sim' ? 'Sua confirmação foi registrada. Até a noite mágica!' : 'Sua resposta foi registrada. Obrigada por avisar!';
+    f.hidden = true; g('rvOk').hidden = false; g('confirmar').scrollIntoView({block:'start'});
+  } catch (err) {
+    f.hidden = true; g('rvFalha').hidden = false; g('confirmar').scrollIntoView({block:'start'});
+  } finally { btn.disabled = false; btn.textContent = 'Enviar confirmação'; }
+});
+g('rvNova').addEventListener('click', () => {
+  f.reset(); box.innerHTML = ''; addGuest(); g('rvCriBox').hidden = true;
+  f.hidden = false; g('rvOk').hidden = true;
+});
+}
+
+/* entrada suave */
+const ioRev = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); ioRev.unobserve(en.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => ioRev.observe(el));
+}
+</script>
+</body>
+</html>
