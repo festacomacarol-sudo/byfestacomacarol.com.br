@@ -1489,7 +1489,7 @@ async function baixarPDF(nomeArq,html,btn){
   try{
     await carregarPDF(); try{ await document.fonts?.ready; }catch{}
     const alvo=box.firstElementChild; const altura=Math.ceil(alvo.scrollHeight)+40;
-    const blob=await window.html2pdf().set({margin:[6,6,8,6],image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false,scrollY:0,windowHeight:altura},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pp-it','.pp-total','.pp-save','.pp-sum','.pp-alt','.pp-obs']}}).from(alvo).outputPdf('blob');
+    const blob=await window.html2pdf().set({margin:[6,6,8,6],image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false,scrollY:0,windowHeight:altura},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pp-it','.pp-total','.pp-save','.pp-sum','.pp-alt','.pp-obs','.nt-sec','.nt tr','.nt .pay','.nt .ft']}}).from(alvo).outputPdf('blob');
     await downloads.save({filename:nomeArq,data:blob}); toast('PDF baixado');
   }catch(e){ if(e?.code!=='declined') toast(e?.message==='lib'?'Não consegui carregar o gerador de PDF. Confira a internet.':'Não consegui gerar o PDF. Tente de novo.'); }
   finally{ box.remove(); if(btn){ btn.disabled=false; btn.innerHTML=txt; } }
@@ -2204,6 +2204,7 @@ function notaAcertoHTML(p){
     .nt .r{text-align:right;white-space:nowrap}.nt tr.tot td{font-weight:800;border-top:2px solid #2b2340}
     .nt .pay{display:flex;gap:12px;margin-top:8px}.nt .pay div{flex:1;border-radius:14px;padding:12px 14px;background:#f7f4fb;border:2px solid #d9cff0}.nt .pay div.c{border-color:#f2a7c8;background:#fdf2f7}
     .nt .pay span{display:block;font-size:12px;color:#7a7090;font-weight:700}.nt .pay b{display:block;font-family:Fredoka,Arial,sans-serif;font-size:24px}.nt .pay small{color:#7a7090}
+    .nt .nt-sec{break-inside:avoid;page-break-inside:avoid}
     .nt .ft{margin-top:22px;padding-top:10px;border-top:1px dashed #d9cff0;color:#9a90ad;font-size:11px;text-align:center}
   </style>
   <div class="top"><div><h1>Nota de acerto</h1><p class="sub">BWI &amp; By Festa com a Carol · divisão do lucro 50% / 50%</p></div><div class="dt"><b>${esc(p.f.cliente||'Cliente')}</b>Venda de ${fmtDate(p.data)}${p.orc?` · ${esc(p.orc.numero||'orçamento')}`:''}<br>Emitida em ${hoje}</div></div>
@@ -2219,7 +2220,7 @@ function notaAcertoHTML(p){
     <tr><td>Custo</td><td class="r">${brl(R.prev.custo)}</td><td class="r">${brl(R.gastos)}</td><td class="r">${vc(R.varCusto,true)}</td></tr>
     <tr><td>Lucro</td><td class="r">${brl(R.prev.lucro)}</td><td class="r">${brl(R.lucro)}</td><td class="r">${vc(R.varLucro,false)}</td></tr>
     <tr><td>Margem</td><td class="r">${pct(R.margemPrev)}</td><td class="r">${pct(R.margem)}</td><td class="r">${(R.margem-R.margemPrev>=0?'+':'−')+Math.abs(R.margem-R.margemPrev).toFixed(1).replace('.',',')} p.p.</td></tr></table>
-  <p class="ft">Documento interno de acerto entre sócios · não substitui nota fiscal</p></div>`;
+  <p class="ft">Documento interno de acerto · não substitui nota fiscal</p></div>`.replace(/(<h2>[\s\S]*?)(?=<h2>|<p class="ft">)/g,'<div class="nt-sec">$1</div>');
 }
 function vVendas(v){
   ui.vfStatus=ui.vfStatus||'todas';
