@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Proposta Debutante · Festa com a Carol</title>
-<meta name="description" content="Identidade visual exclusiva para 15 anos: pacotes Glamour e Royal, valores, prazos e portfólio.">
+<meta name="description" content="Identidade visual exclusiva para 15 anos: pacotes Glamour, Royal e Plus, valores, prazos e portfólio.">
 <meta name="theme-color" content="#FAF8F1">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -131,6 +131,13 @@ section{padding-block:56px}
 
 .pricecard{position:relative;background:var(--paper);border-radius:28px;padding:28px 24px;border:2px solid var(--pink);margin-top:18px;overflow:hidden}
 .pricecard.royal{border-color:var(--lilac)}
+.pricecard.plus{border-color:var(--pink);box-shadow:0 0 0 4px var(--pink-l, #FDE7F0)}
+.stds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:0 auto}
+.stds video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#111;border:6px solid #1d1a1f;display:block}
+.plus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+@media (max-width:640px){.plus-list{grid-template-columns:1fr}}
+.plus-list div{background:var(--bg);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--soft)}
+.plus-list b{display:block;color:var(--ink);font-size:15px}
 .pricecard .pk{font-family:var(--f-display);font-weight:700;font-size:44px;line-height:1}
 .pricecard .pk small{font-family:var(--f-body);font-size:14px;font-weight:700;color:var(--soft);display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .pricecard .desc{color:var(--soft);margin-top:10px;font-size:15px}
@@ -206,7 +213,7 @@ section{padding-block:56px}
 .gal-toggle:active{transform:scale(.98)}
 /* compare */
 .tablebox{overflow-x:auto;margin-top:26px;background:var(--paper);border:1.5px solid var(--line);border-radius:24px}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
 th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line)}
 th{font-family:var(--f-display);font-size:30px;font-weight:700;line-height:1}
 thead th:nth-child(2){color:var(--pink)}thead th:nth-child(3){color:#8A6BD6}
@@ -219,7 +226,7 @@ tr.group td{font-family:var(--f-brand);font-weight:600;font-size:13px;letter-spa
 .yes{color:#3BA867;font-weight:800}.via{color:#6D52B8;font-weight:800;font-size:13px}.no{color:#C9BCC7;font-weight:800}
 .num{font-weight:800;font-variant-numeric:tabular-nums}
 tfoot td{font-weight:800;border-bottom:0}
-@media (max-width:640px){table{min-width:0;font-size:13.5px}th,td{padding:10px 10px}th{font-size:24px}th small{font-size:11px}td:nth-child(n+2),th:nth-child(n+2){width:23%}tr.group td{font-size:11px}.tablebox{border-radius:18px}}
+@media (max-width:640px){table{min-width:0;font-size:13px}th,td{padding:9px 6px}th{font-size:19px}th small{font-size:10px}td:first-child,th:first-child{padding-left:12px}td:nth-child(n+2),th:nth-child(n+2){width:20%}tr.group td{font-size:11px}.tablebox{border-radius:18px}}
 .legend{margin-top:10px;font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--lilac-l);border:1px solid var(--lilac)}
 
@@ -394,6 +401,7 @@ footer img{width:120px;height:auto;opacity:.9}
         <div class="seg" role="group" aria-labelledby="lbl-pk">
           <button type="button" id="btn-glamour" data-pk="glamour" aria-pressed="true">Glamour</button>
           <button type="button" id="btn-royal" data-pk="royal" aria-pressed="false">Royal</button>
+          <button type="button" id="btn-plus" data-pk="plus" aria-pressed="false">Plus</button>
           <button type="button" id="btn-solo" data-pk="solo" aria-pressed="false">Sem identidade</button>
         </div>
         <label id="lbl-pay">Pagamento</label>
@@ -439,7 +447,7 @@ footer img{width:120px;height:auto;opacity:.9}
         <li>Na identidade da festa</li>
       </ul>
       <a href="https://byfestacomacarol.com.br/galeriadefotoskatherinexv/" target="_blank" rel="noopener" style="font-weight:700;color:#6D52B8;font-size:14px">Ver galeria de exemplo</a>
-      <div class="pr"><b>+ R$ 100</b><span>junto com qualquer pacote</span></div>
+      <div class="pr"><b>+ R$ 100</b><span>junto com o Glamour ou o Royal · já inclusa no Plus</span></div>
       <p class="solo"><b>Só a galeria, sem identidade visual:</b> R$ 120</p>
       <button type="button" class="gal-toggle" id="gal-toggle" aria-pressed="false">Adicionar à minha proposta</button>
     </div>
@@ -467,15 +475,15 @@ footer img{width:120px;height:auto;opacity:.9}
 
 <section id="comparar">
   <div class="eyebrow">Lado a lado</div>
-  <h2 class="h2">Glamour ou <em>Royal</em>?</h2>
-  <p class="lead">Os dois têm a mesma base. As linhas destacadas mostram exatamente o que muda.</p>
+  <h2 class="h2">Glamour, Royal ou <em>Plus</em>?</h2>
+  <p class="lead">Os três têm a mesma base. As linhas destacadas mostram exatamente o que muda.</p>
   <div class="tablebox">
     <table>
-      <thead><tr><th scope="col" style="font-family:var(--f-body);font-size:14px;color:var(--soft)">Item</th><th scope="col">Glamour<small>R$ 500 à vista</small></th><th scope="col">Royal<small>R$ 800 à vista</small></th></tr></thead>
+      <thead><tr><th scope="col" style="font-family:var(--f-body);font-size:14px;color:var(--soft)">Item</th><th scope="col">Glamour<small>R$ 500 à vista</small></th><th scope="col">Royal<small>R$ 800 à vista</small></th><th scope="col">Plus<small>R$ 1.200 à vista</small></th></tr></thead>
       <tbody id="cmp"></tbody>
       <tfoot>
-        <tr><td>À vista</td><td class="num">R$ 500</td><td class="num">R$ 800</td></tr>
-        <tr><td>Parcelado (3x sem juros)</td><td class="num">3x R$ 173,33<br><small style="color:var(--soft);font-weight:600">total R$ 520</small></td><td class="num">3x R$ 273,33<br><small style="color:var(--soft);font-weight:600">total R$ 820</small></td></tr>
+        <tr><td>À vista</td><td class="num">R$ 500</td><td class="num">R$ 800</td><td class="num">R$ 1.200</td></tr>
+        <tr><td>Parcelado (3x sem juros)</td><td class="num">3x R$ 173,33<br><small style="color:var(--soft);font-weight:600">total R$ 520</small></td><td class="num">3x R$ 273,33<br><small style="color:var(--soft);font-weight:600">total R$ 820</small></td><td class="num">3x R$ 406,67<br><small style="color:var(--soft);font-weight:600">total R$ 1.220</small></td></tr>
       </tfoot>
     </table>
   </div>
@@ -541,7 +549,23 @@ footer img{width:120px;height:auto;opacity:.9}
     <div class="eyebrow">Também no Royal</div>
     <div class="feature">
       <figure class="wide"><button type="button" data-lb="img/website.jpg" data-g="site" aria-label="Ampliar website"><img src="img/website.jpg" alt="Website de 15 anos da Katherine exibido em três celulares" loading="lazy"></button>
-        <figcaption class="wcap"><span><b>Website</b>O site da festa que os convidados abrem no celular, com contagem regressiva, local, agenda, música e confirmação de presença. Exclusivo do Royal.</span><a class="btn pri" href="https://byfestacomacarol.com.br/sitekathxv/" target="_blank" rel="noopener">Ver site de exemplo</a></figcaption></figure>
+        <figcaption class="wcap"><span><b>Website</b>O site da festa que os convidados abrem no celular, com contagem regressiva, local, agenda, música e confirmação de presença. Exclusivo do Royal e do Plus.</span><a class="btn pri" href="https://byfestacomacarol.com.br/sitekathxv/" target="_blank" rel="noopener">Ver site de exemplo</a></figcaption></figure>
+    </div>
+    <div class="eyebrow" style="margin-top:34px">Também no Plus</div>
+    <div class="feature">
+      <figure class="wide">
+        <div class="stds">
+          <video src="img/std1.mp4" poster="img/std1.jpg" controls playsinline preload="metadata" aria-label="Save the date animado com música, exemplo em verde e rosa"></video>
+          <video src="img/std2.mp4" poster="img/std2.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Save the date animado, exemplo em azul"></video>
+        </div>
+        <figcaption><b>Save the date animado</b>Um vídeo na identidade da festa, com movimento e música, para postar e enviar aos convidados. Toque no primeiro para ouvir com som.</figcaption>
+        <div class="plus-list">
+          <div><b>Galeria de fotos com moldura</b>Os convidados tiram e enviam fotos num álbum só da festa.</div>
+          <div><b>Convite digital da pré-festa</b>Um convite digital na identidade da festa para chamar os convidados para a pré-festa.</div>
+          <div><b>Contagem regressiva no Instagram</b>Uma série de posts para o feed da festa, contando os dias até o grande dia.</div>
+          <div><b>Tudo do Royal</b>Website, 6 estampas, 6 artes adicionais, Manual das 15 Damas e Convite do Príncipe.</div>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -563,15 +587,15 @@ footer img{width:120px;height:auto;opacity:.9}
   <div class="eyebrow">Dúvidas frequentes</div>
   <h2 class="h2">Ficou alguma <em>dúvida</em>?</h2>
   <div class="faq">
-    <details><summary>Qual a diferença entre Glamour e Royal?</summary><div class="a">O Royal tem tudo do Glamour e mais: 6 estampas (em vez de 4), 6 artes adicionais (em vez de 3), Manual das 15 Damas, arte para o Convite do Príncipe e um website. No Royal, o website substitui o convite interativo, porque cumpre a mesma função. Veja a tabela em <a href="#comparar">Comparar</a>.</div></details>
+    <details><summary>Qual a diferença entre Glamour, Royal e Plus?</summary><div class="a">O Royal tem tudo do Glamour e mais: 6 estampas (em vez de 4), 6 artes adicionais (em vez de 3), Manual das 15 Damas, arte para o Convite do Príncipe e um website. No Royal, o website substitui o convite interativo, porque cumpre a mesma função. O Plus tem tudo do Royal e ainda a galeria de fotos com moldura, o save the date animado, o convite digital da pré-festa e a contagem regressiva para o feed do Instagram. Veja a tabela em <a href="#comparar">Comparar</a>.</div></details>
     <details><summary>A impressão está inclusa?</summary><div class="a">Não. Eu entrego o design (os arquivos digitais em alta resolução), prontos para você levar à gráfica de sua preferência ou usar no digital.</div></details>
     <details><summary>Como recebo os arquivos?</summary><div class="a">Numa pasta no Google Drive, com todos os arquivos em alta resolução, organizados e prontos para impressão ou uso digital.</div></details>
     <details><summary>O prazo começa a contar quando?</summary><div class="a">A partir do dia em que você me envia o formulário de branding preenchido. Antes disso o prazo não corre. O total é de cerca de 12 dias úteis (segunda a sexta).</div></details>
     <details><summary>Pedir ajustes atrasa a entrega?</summary><div class="a">Pode atrasar. Os ajustes fazem parte do processo, mas cada rodada de alteração adiciona tempo ao prazo final.</div></details>
-    <details><summary>Posso contratar só o website?</summary><div class="a">Pode. O website avulso custa R$ 350 à vista ou 3x de R$ 123,33 sem juros (total R$ 370). Ele já vem incluso na Experiência Royal.</div></details>
-    <details><summary>Como funciona a galeria de fotos?</summary><div class="a">É um adicional de R$ 100 que pode ser incluído em qualquer pacote. Se quiser só a galeria, sem identidade visual, sai por R$ 120. Os convidados abrem a galeria por link ou QR code, tiram fotos com a moldura exclusiva da festa ou enviam do celular, e tudo fica reunido num álbum com curtidas e comentários. Depois você baixa todas as fotos de uma vez. <a href="https://byfestacomacarol.com.br/galeriadefotoskatherinexv/" target="_blank" rel="noopener">Ver exemplo</a></div></details>
-    <details><summary>O que são as "artes adicionais à sua escolha"?</summary><div class="a">São peças extras que você escolhe de acordo com a sua festa, como menu, painel, adesivo, caixinha e outras. O Glamour inclui 3 e o Royal inclui 6.</div></details>
-    <details><summary>Como funciona o parcelamento?</summary><div class="a">Em até 3x sem juros. No parcelado o valor total é um pouco maior: Glamour R$ 520 (3x R$ 173,33) e Royal R$ 820 (3x R$ 273,33). À vista sai R$ 500 e R$ 800.</div></details>
+    <details><summary>Posso contratar só o website?</summary><div class="a">Pode. O website avulso custa R$ 350 à vista ou 3x de R$ 123,33 sem juros (total R$ 370). Ele já vem incluso nas experiências Royal e Plus.</div></details>
+    <details><summary>Como funciona a galeria de fotos?</summary><div class="a">Ela já vem inclusa no Plus. No Glamour e no Royal, é um adicional de R$ 100. Se quiser só a galeria, sem identidade visual, sai por R$ 120. Os convidados abrem a galeria por link ou QR code, tiram fotos com a moldura exclusiva da festa ou enviam do celular, e tudo fica reunido num álbum com curtidas e comentários. Depois você baixa todas as fotos de uma vez. <a href="https://byfestacomacarol.com.br/galeriadefotoskatherinexv/" target="_blank" rel="noopener">Ver exemplo</a></div></details>
+    <details><summary>O que são as "artes adicionais à sua escolha"?</summary><div class="a">São peças extras que você escolhe de acordo com a sua festa, como menu, painel, adesivo, caixinha e outras. O Glamour inclui 3, e o Royal e o Plus incluem 6.</div></details>
+    <details><summary>Como funciona o parcelamento?</summary><div class="a">Em até 3x sem juros. No parcelado o valor total é um pouco maior: Glamour R$ 520 (3x R$ 173,33) Royal R$ 820 (3x R$ 273,33) e Plus R$ 1.220 (3x R$ 406,67). À vista sai R$ 500, R$ 800 e R$ 1.200.</div></details>
   </div>
 </section>
 
@@ -614,8 +638,11 @@ const PK = {
   solo:{name:"Sem identidade visual",vista:0,parc:0,
     desc:"Para quem já tem a identidade da festa e quer só o website, só a galeria de fotos ou os dois."},
   royal:{name:"Royal",vista:800,parc:820,
-    desc:"A experiência mais completa e detalhada, para um projeto robusto, artístico e memorável, com identidade visual ampla e direção estética aprofundada."}
+    desc:"A experiência mais completa e detalhada, para um projeto robusto, artístico e memorável, com identidade visual ampla e direção estética aprofundada."},
+  plus:{name:"Plus",vista:1200,parc:1220,
+    desc:"Tudo do Royal e ainda a festa acontecendo também no digital: galeria de fotos, save the date animado com música, convite da pré-festa e contagem regressiva no Instagram."}
 };
+const KEY={glamour:"g",royal:"r",plus:"p"};
 // g / r = o que cada pacote tem (true, false ou um número)
 const ITEMS = [
   {grp:"Base da identidade"},
@@ -637,9 +664,13 @@ const ITEMS = [
   {t:"Manual das 15 Damas",g:0,r:1,a:"Material exclusivo do Royal, com a identidade da festa, para as 15 damas.",diff:1},
   {t:"Arte para o Convite do Príncipe",g:0,r:1,a:"Arte exclusiva do Royal para o convite do príncipe da debutante.",diff:1},
   {t:"Website",g:0,r:1,a:"Um site da festa com a identidade visual, exclusivo do Royal. Ele também faz o papel do convite interativo: é o link que os convidados recebem. <a href='https://byfestacomacarol.com.br/sitekathxv/' target='_blank' rel='noopener'>Ver um exemplo</a>",diff:1},
-  {grp:"Adicional"},
-  {t:"Galeria de fotos com moldura",g:"+ R$ 100",r:"+ R$ 100",nolist:1,a:""}
+  {grp:"Exclusividades Plus"},
+  {t:"Galeria de fotos com moldura",g:"+ R$ 100",r:"+ R$ 100",p:1,a:"Página onde os convidados tiram fotos com a moldura da festa ou enviam do celular, reunidas num álbum com curtidas e comentários. <a href='https://byfestacomacarol.com.br/galeriadefotoskatherinexv/' target='_blank' rel='noopener'>Ver um exemplo</a>",diff:1},
+  {t:"Save the date animado",g:0,r:0,p:1,a:"Um vídeo na identidade da festa, com movimento e música, para postar e enviar aos convidados.",diff:1},
+  {t:"Convite digital da pré-festa",g:0,r:0,p:1,a:"Um convite digital na identidade da festa para chamar os convidados para a pré-festa.",diff:1},
+  {t:"Contagem regressiva para o Instagram",g:0,r:0,p:1,a:"Uma série de posts para o feed da festa, contando os dias até o grande dia.",diff:1}
 ];
+ITEMS.forEach(it=>{if(!it.grp&&it.p===undefined)it.p=it.r;});
 const brl = v => "R$ " + v.toLocaleString("pt-BR",{minimumFractionDigits: v%1?2:0, maximumFractionDigits:2});
 const parcela = v => (Math.round(v/3*100)/100);
 const CK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>';
@@ -652,10 +683,12 @@ function render(){
   document.querySelectorAll("[data-pk]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.pk===state.pk));
   document.querySelectorAll("[data-pay]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.pay===state.pay));
   document.getElementById("pricecard").classList.toggle("royal", state.pk==="royal");
+  document.getElementById("pricecard").classList.toggle("plus", state.pk==="plus");
+  const plus = state.pk==="plus";
   document.getElementById("pricecard").classList.toggle("solo-mode", solo);
   document.getElementById("solo-picks").hidden = !solo;
   document.querySelectorAll("[data-solo]").forEach(b=>{const on=!!state[b.dataset.solo];b.setAttribute("aria-pressed",on);});
-  const gt=document.getElementById("gal-toggle"); gt.setAttribute("aria-pressed",!!state.gal); gt.textContent = state.gal ? "Adicionado à proposta ✓" : "Adicionar à minha proposta";
+  const gt=document.getElementById("gal-toggle"); gt.setAttribute("aria-pressed",!!state.gal||plus); gt.disabled=plus; gt.textContent = plus ? "Já inclusa no Plus ✓" : state.gal ? "Adicionado à proposta ✓" : "Adicionar à minha proposta";
   document.getElementById("pk-name").textContent = p.name;
   document.getElementById("pk-desc").textContent = p.desc;
   const big=document.getElementById("p-big"), unit=document.getElementById("p-unit"), line=document.getElementById("p-line"), save=document.getElementById("p-save");
@@ -664,7 +697,7 @@ function render(){
     vista = (state.site?350:0) + (state.gal?120:0);
     parc  = (state.site?370:0) + (state.gal?120:0);
   } else {
-    const add = state.gal ? 100 : 0;
+    const add = (state.gal && !plus) ? 100 : 0;
     vista = p.vista+add; parc = p.parc+add;
     addTxt = add ? "Pacote " + brl(state.pay==="vista"?p.vista:p.parc) + " + galeria " + brl(add) + ". " : "";
   }
@@ -691,14 +724,15 @@ function render(){
   } else {
     ITEMS.forEach(it=>{
       if(it.grp||it.nolist) return;
-      const v = it[state.pk==="glamour"?"g":"r"]; if(!v || v==="site") return; n++;
-      const li=document.createElement("li"); li.className="item"+((state.pk==="royal"&&it.g===0)?" ex":"");
+      const v = it[KEY[state.pk]]; if(!v || v==="site" || typeof v==="string") return; n++;
+      const onlyPlus = plus && !(it.r===1 || it.r==="site" || (typeof it.r==="number" && it.r>0));
+      const li=document.createElement("li"); li.className="item"+(((state.pk==="royal"&&it.g===0)||onlyPlus)?" ex":"");
       const qty = v>1 ? '<span class="qty">'+v+'</span> ' : "";
-      const badge = (state.pk==="royal"&&it.g===0) ? '<span class="badge">Só Royal</span>' : "";
+      const badge = onlyPlus ? '<span class="badge">Só Plus</span>' : (state.pk==="royal"&&it.g===0) ? '<span class="badge">Só Royal</span>' : "";
       li.innerHTML='<details><summary><span class="ck">'+CK+'</span><span>'+qty+it.t+badge+'</span><span class="q">o que é?</span></summary><p class="ans">'+it.a+'</p></details>';
       ul.appendChild(li);
     });
-    if(state.gal) addLi('Galeria de fotos com moldura<span class="badge">Adicional</span>',"+ R$ 100",GAL_ANS);
+    if(state.gal && !plus) addLi('Galeria de fotos com moldura<span class="badge">Adicional</span>',"+ R$ 100",GAL_ANS);
   }
   document.getElementById("count").textContent = n+(n===1?" item":" itens");
   const box=document.querySelector(".items"), mb=document.getElementById("more-items");
@@ -714,7 +748,7 @@ function render(){
     msg = picks ? "Olá, Carol! Vi a proposta de Debutante e quero só "+picks+", sem identidade visual, pagamento "+payTxt+". Podemos conversar?" : "Olá, Carol! Vi a proposta de Debutante e queria conversar sobre o website e a galeria de fotos.";
     document.getElementById("sum").innerHTML = "Sua escolha: <span>"+choice+"</span>"+(picks?", "+payTxt:"")+". <a href='#pacotes' style='font-size:14px;color:var(--soft)'>mudar</a>";
   } else {
-    const galTxt = state.gal ? ", com a galeria de fotos com moldura" : "";
+    const galTxt = (state.gal && !plus) ? ", com a galeria de fotos com moldura" : "";
     msg = "Olá, Carol! Vi a proposta de Debutante e quero a Experiência "+p.name+galTxt+", pagamento "+payTxt+". Podemos conversar?";
     document.getElementById("sum").innerHTML = "Sua escolha: <span>Experiência "+p.name+"</span>"+galTxt+", "+payTxt+". <a href='#pacotes' style='font-size:14px;color:var(--soft)'>mudar</a>";
   }
@@ -730,8 +764,8 @@ document.getElementById("gal-toggle").addEventListener("click",()=>{state.gal=!s
 (function(){
   const tb=document.getElementById("cmp");
   const cell=v=> v==="site"? '<td class="via">pelo website</td>' : typeof v==="string"? '<td class="via">'+v+'</td>' : v===0? '<td class="no" aria-label="Não incluso">—</td>' : v===1? '<td class="yes" aria-label="Incluso">✓</td>' : '<td class="num">'+v+'</td>';
-  tb.innerHTML = ITEMS.map(it=> it.grp ? '<tr class="group"><td colspan="3">'+it.grp+'</td></tr>'
-    : '<tr'+(it.diff?' class="diff"':'')+'><td>'+it.t+'</td>'+cell(it.g)+cell(it.r)+'</tr>').join("");
+  tb.innerHTML = ITEMS.map(it=> it.grp ? '<tr class="group"><td colspan="4">'+it.grp+'</td></tr>'
+    : '<tr'+(it.diff?' class="diff"':'')+'><td>'+it.t+'</td>'+cell(it.g)+cell(it.r)+cell(it.p)+'</tr>').join("");
 })();
 
 // prazos
