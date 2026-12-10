@@ -559,12 +559,6 @@ footer img{width:120px;height:auto;opacity:.9}
           <video src="img/std2.mp4" poster="img/std2.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Save the date animado, exemplo em azul"></video>
         </div>
         <figcaption><b>Save the date animado</b>Um vídeo na identidade da festa, com movimento e música, para postar e enviar aos convidados. Toque no primeiro para ouvir com som.</figcaption>
-        <div class="plus-list">
-          <div><b>Galeria de fotos com moldura</b>Os convidados tiram e enviam fotos num álbum só da festa.</div>
-          <div><b>Convite digital da pré-festa</b>Um convite digital na identidade da festa para chamar os convidados para a pré-festa.</div>
-          <div><b>Contagem regressiva no Instagram</b>Uma série de posts para o feed da festa, contando os dias até o grande dia.</div>
-          <div><b>Tudo do Royal</b>Website, 6 estampas, 6 artes adicionais, Manual das 15 Damas e Convite do Príncipe.</div>
-        </div>
       </figure>
     </div>
   </div>
@@ -587,7 +581,7 @@ footer img{width:120px;height:auto;opacity:.9}
   <div class="eyebrow">Dúvidas frequentes</div>
   <h2 class="h2">Ficou alguma <em>dúvida</em>?</h2>
   <div class="faq">
-    <details><summary>Qual a diferença entre Glamour, Royal e Plus?</summary><div class="a">O Royal tem tudo do Glamour e mais: 6 estampas (em vez de 4), 6 artes adicionais (em vez de 3), Manual das 15 Damas, arte para o Convite do Príncipe e um website. No Royal, o website substitui o convite interativo, porque cumpre a mesma função. O Plus tem tudo do Royal e ainda a galeria de fotos com moldura, o save the date animado, o convite digital da pré-festa e a contagem regressiva para o feed do Instagram. Veja a tabela em <a href="#comparar">Comparar</a>.</div></details>
+    <details><summary>Qual a diferença entre Glamour, Royal e Plus?</summary><div class="a">O Royal tem tudo do Glamour e mais: 6 estampas (em vez de 4), 6 artes adicionais (em vez de 3), Manual das 15 Damas, arte para o Convite do Príncipe e um website. No Royal, o website substitui o convite interativo, porque cumpre a mesma função. O Plus tem tudo do Royal e ainda a galeria de fotos com moldura, o save the date animado, o convite digital da pré-festa e os posts para Instagram. Veja a tabela em <a href="#comparar">Comparar</a>.</div></details>
     <details><summary>A impressão está inclusa?</summary><div class="a">Não. Eu entrego o design (os arquivos digitais em alta resolução), prontos para você levar à gráfica de sua preferência ou usar no digital.</div></details>
     <details><summary>Como recebo os arquivos?</summary><div class="a">Numa pasta no Google Drive, com todos os arquivos em alta resolução, organizados e prontos para impressão ou uso digital.</div></details>
     <details><summary>O prazo começa a contar quando?</summary><div class="a">A partir do dia em que você me envia o formulário de branding preenchido. Antes disso o prazo não corre. O total é de cerca de 12 dias úteis (segunda a sexta).</div></details>
@@ -640,7 +634,7 @@ const PK = {
   royal:{name:"Royal",vista:800,parc:820,
     desc:"A experiência mais completa e detalhada, para um projeto robusto, artístico e memorável, com identidade visual ampla e direção estética aprofundada."},
   plus:{name:"Plus",vista:1200,parc:1220,
-    desc:"Tudo do Royal e ainda a festa acontecendo também no digital: galeria de fotos, save the date animado com música, convite da pré-festa e contagem regressiva no Instagram."}
+    desc:"Tudo do Royal e ainda a festa acontecendo também no digital: galeria de fotos, save the date animado com música, convite da pré-festa e posts para Instagram."}
 };
 const KEY={glamour:"g",royal:"r",plus:"p"};
 // g / r = o que cada pacote tem (true, false ou um número)
@@ -668,7 +662,7 @@ const ITEMS = [
   {t:"Galeria de fotos com moldura",g:"+ R$ 100",r:"+ R$ 100",p:1,a:"Página onde os convidados tiram fotos com a moldura da festa ou enviam do celular, reunidas num álbum com curtidas e comentários. <a href='https://byfestacomacarol.com.br/galeriadefotoskatherinexv/' target='_blank' rel='noopener'>Ver um exemplo</a>",diff:1},
   {t:"Save the date animado",g:0,r:0,p:1,a:"Um vídeo na identidade da festa, com movimento e música, para postar e enviar aos convidados.",diff:1},
   {t:"Convite digital da pré-festa",g:0,r:0,p:1,a:"Um convite digital na identidade da festa para chamar os convidados para a pré-festa.",diff:1},
-  {t:"Contagem regressiva para o Instagram",g:0,r:0,p:1,a:"Uma série de posts para o feed da festa, contando os dias até o grande dia.",diff:1}
+  {t:"Posts para Instagram",g:0,r:0,p:1,a:"Artes de posts para o Instagram, na identidade da festa.",diff:1}
 ];
 ITEMS.forEach(it=>{if(!it.grp&&it.p===undefined)it.p=it.r;});
 const brl = v => "R$ " + v.toLocaleString("pt-BR",{minimumFractionDigits: v%1?2:0, maximumFractionDigits:2});
