@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup 3D – caixa gaveta Giovanna</title>
+<meta name="claude:search" content="Mockup 3D interativo de uma caixa gaveta para gloss, com luva estampada em bordô e creme com monograma e logo dourado e gaveta branca. Gire a caixa, abra a gaveta e mostre ou esconda o produto. Parece uma prévia de embalagem de papelaria fina.">
+<style>
+/* VOICE: elegante, calmo, papelaria fina
+   IDEA: vitrine de embalagem — a caixa sobre um tampo, luz de estúdio
+   PICTURE: a própria caixa em 3D ocupa a tela
+   COLOUR and TYPE: bordô #430e16, creme #ead8c4, ouro #a99f84; Cormorant + Figtree
+   LAYOUT: título discreto, palco grande, controles numa faixa abaixo */
+:root{color-scheme:light dark;--bg:light-dark(#f4ede4,#1c1214);--ink:light-dark(#2a0a0e,#f1e6da);--mut:light-dark(#6b5650,#bfae9f);--acc:#430e16;--gold:#a99f84;--line:light-dark(#ddd0c2,#3a2a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500&display=swap">
+</head>
+<body>
+<style>
+header{padding:22px max(5vw,16px) 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font:600 clamp(30px,4.4vw,44px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:15px}
+#stage{position:relative;height:min(68vh,620px);min-height:340px;margin:8px max(3vw,10px) 0;border-radius:14px;overflow:hidden;background:light-dark(#efe6db,#241719);touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:16px max(5vw,16px) 8px}
+.ctl label{font-size:15px;color:var(--mut)}
+.ctl input[type=range]{width:min(320px,70vw);accent-color:var(--acc);height:44px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:500 15px Figtree,sans-serif;background:none;color:var(--ink);border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#f1e6da}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.note{padding:4px max(5vw,16px) 28px;color:var(--mut);font-size:14px;max-width:820px}
+</style>
+<header>
+  <h1>Caixa gaveta Giovanna</h1>
+  <p>Luva 44 × 35,8 × 100 mm · gaveta com 35 × 91 mm por dentro</p>
+</header>
+<div id="stage"><div id="load">Carregando a caixa…</div></div>
+<div class="ctl">
+  <label for="op">Abrir gaveta</label>
+  <input id="op" type="range" min="0" max="85" step="1" value="45">
+  <div class="seg" role="group" aria-label="Vista">
+    <button data-v="34" aria-pressed="true">3/4</button><button data-v="frente">Frente</button><button data-v="cima">Cima</button>
+  </div>
+  <div class="seg"><button id="gl" aria-pressed="true">Mostrar gloss</button></div>
+</div>
+<p class="note">Arraste para girar e use a roda do mouse (ou dois dedos) para aproximar. A luva usa a sua arte exatamente como está no arquivo. A gaveta é branca, sem impressão; o gloss é ilustrativo.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const st=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+st.appendChild(R.domElement);
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,1,3000);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=140;ctl.maxDistance=600;ctl.maxPolarAngle=Math.PI*0.49;
+S.add(new THREE.HemisphereLight(0xfff6ec,0x8a7468,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.85);sun.position.set(120,220,160);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-160,right:160,top:160,bottom:-160,near:10,far:600});sun.shadow.radius=6;S.add(sun);
+const fill=new THREE.DirectionalLight(0xffeedd,0.3);fill.position.set(-150,80,-60);S.add(fill);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.ShadowMaterial({opacity:0.18}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+
+const SW=44,SH=35.8,SL=100,T=0.45;
+const tex=new THREE.TextureLoader().load('textura_luva.jpg',()=>{document.getElementById('load').remove()});
+tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+const mArt=new THREE.MeshStandardMaterial({map:tex,roughness:0.55});
+const mWhite=new THREE.MeshStandardMaterial({color:0xf6f1ea,roughness:0.8});
+const Y0=82.2,Y1=534.7;
+const panels=[ // faixa da arte (pt) -> posição na luva
+ [82.2,183.6,a=>[SW/2,a*SH]],
+ [183.6,308.5,a=>[SW/2-a*SW,SH]],
+ [308.5,409.9,a=>[-SW/2,SH-a*SH]],
+ [409.9,534.7,a=>[-SW/2+a*SW,0]]];
+const center=new THREE.Vector3(0,SH/2,0);
+function face(p0,p1,uv,mat,out){
+  const [a,b,c,d]=p0, g=new THREE.BufferGeometry();
+  let v=[a,b,c,a,c,d],u=[uv[0],uv[1],uv[2],uv[0],uv[2],uv[3]];
+  const n=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(d,a));
+  const mid=new THREE.Vector3().add(a).add(c).multiplyScalar(.5).sub(center);
+  if((n.dot(mid)>0)!==out){v=[a,c,b,a,d,c];u=[uv[0],uv[2],uv[1],uv[0],uv[3],uv[2]]}
+  g.setAttribute('position',new THREE.Float32BufferAttribute(v.flatMap(p=>[p.x,p.y,p.z]),3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(u.flatMap(q=>q),2));
+  g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m;
+}
+const sleeve=new THREE.Group();
+for(const [ya,yb,P] of panels){
+  const [x0,y0]=P(0),[x1,y1]=P(1);
+  const A=new THREE.Vector3(x0,y0,-SL/2),B=new THREE.Vector3(x0,y0,SL/2),C=new THREE.Vector3(x1,y1,SL/2),D=new THREE.Vector3(x1,y1,-SL/2);
+  const va=1-(ya-Y0)/(Y1-Y0),vb=1-(yb-Y0)/(Y1-Y0);
+  sleeve.add(face([A,B,C,D],0,[[0,va],[1,va],[1,vb],[0,vb]],mArt,true));
+  const s=0.985,k=v=>new THREE.Vector3(v.x*s,(v.y-SH/2)*s+SH/2,v.z);
+  sleeve.add(face([k(A),k(B),k(C),k(D)],0,[[0,0],[1,0],[1,1],[0,1]],mWhite,false));
+}
+const cap=new THREE.Mesh(new THREE.BoxGeometry(SW,SH,T),mWhite);cap.position.set(0,SH/2,-SL/2);cap.castShadow=true;sleeve.add(cap);
+S.add(sleeve);
+
+const TW=43,TL=99,TH=35,W2=4;
+const cols={branca:[0xfbfaf8,0xf3f1ee]};
+const mTo=new THREE.MeshStandardMaterial({roughness:0.6}),mTi=new THREE.MeshStandardMaterial({roughness:0.75});
+const tray=new THREE.Group();
+const box=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;tray.add(o);return o};
+box(TW,T,TL,mTi,0,T/2+0.3,0);
+for(const s of[-1,1]){
+  box(T,TH,TL,mTo,s*(TW/2-T/2),TH/2,0);box(T,TH-0.6,TL-2*W2,mTi,s*(TW/2-W2),TH/2,0);box(W2,T,TL,mTo,s*(TW/2-W2/2),TH,0);
+  box(TW,TH,T,mTo,0,TH/2,s*(TL/2-T/2));box(TW-2*W2,TH-0.6,T,mTi,0,TH/2,s*(TL/2-W2));box(TW,T,W2,mTo,0,TH,s*(TL/2-W2/2));
+}
+const card=box(TW-2*W2-1,0.4,TL-2*W2-1,new THREE.MeshStandardMaterial({color:0x430e16,roughness:0.5}),0,1.2,0);
+const ribM=new THREE.Mesh(new THREE.TorusGeometry(4,0.3,8,40,Math.PI),new THREE.MeshStandardMaterial({color:0x430e16,roughness:0.3,metalness:0.1}));
+ribM.rotation.z=-Math.PI/2;ribM.castShadow=true;const rib=new THREE.Group();rib.add(ribM);rib.material=ribM.material;
+rib.rotation.y=-Math.PI/2;rib.scale.set(1,1,16);rib.position.set(0,8,TL/2);tray.add(rib);
+const gloss=new THREE.Group();
+const body=new THREE.Mesh(new THREE.CylinderGeometry(12,12,60,48),new THREE.MeshPhysicalMaterial({color:0xc97a7e,roughness:0.08,transmission:0.35,clearcoat:1}));
+body.rotation.x=Math.PI/2;body.position.z=-15;gloss.add(body);
+const capg=new THREE.Mesh(new THREE.CylinderGeometry(11.5,11.5,30,48),new THREE.MeshStandardMaterial({color:0xa99f84,roughness:0.25,metalness:0.8}));
+capg.rotation.x=Math.PI/2;capg.position.z=30;gloss.add(capg);
+gloss.position.set(0,13.8,0);gloss.traverse(o=>o.castShadow=true);tray.add(gloss);
+tray.position.y=0.35;S.add(tray);
+
+function setColor(c){mTo.color.setHex(cols[c][0]);mTi.color.setHex(cols[c][1])}
+setColor('branca');
+const op=document.getElementById('op');const upd=()=>{tray.position.z=+op.value};op.oninput=upd;upd();
+const views={'34':[150,120,190],frente:[0,40,260],cima:[0,300,40]};
+function view(v){cam.position.set(...views[v]);ctl.target.set(0,14,15);ctl.update()}
+view('34');
+function seg(sel,fn){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)}))}
+seg('[data-v]',b=>view(b.dataset.v));
+const gl=document.getElementById('gl');gl.addEventListener('click',()=>{gloss.visible=!gloss.visible;gl.setAttribute('aria-pressed',gloss.visible);gl.textContent=gloss.visible?'Mostrar gloss':'Gloss escondido'});
+function size(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(st);size();
+(function loop(){requestAnimationFrame(loop);ctl.update();R.render(S,cam)})();
+}
+</script>
+</body>
+</html>
