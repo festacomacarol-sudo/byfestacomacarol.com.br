@@ -792,7 +792,7 @@ footer.rodape .rod-marca .rod-mono{width:clamp(80px,9vw,120px);height:auto}
       <div class="form-card" style="margin:0;max-width:none">
         <form id="form-recado" novalidate>
           <div class="campo"><label for="rec-nome">Seu nome</label><input id="rec-nome" required placeholder="Ex.: Tia Ana"></div>
-          <div class="campo"><label for="rec-msg">Sua mensagem</label><textarea id="rec-msg" required maxlength="400" placeholder="Deixe um carinho para a Kath"></textarea></div>
+          <div class="campo"><label for="rec-msg">Sua mensagem</label><textarea id="rec-msg" required maxlength="500" placeholder="Deixe um carinho para a Kath"></textarea><small id="rec-cont" style="display:block;text-align:right;font-size:13px;color:var(--rosa);opacity:.75;margin-top:4px">0/500</small></div>
           <p class="erro" id="rec-erro" role="alert"></p>
           <button class="btn" type="submit">Deixar recado</button>
         </form>
@@ -1099,19 +1099,46 @@ $("#fechar-presentes").addEventListener("click",()=>{ pp.hidden=true; document.d
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&!pp.hidden){ pp.hidden=true; document.documentElement.style.overflow=""; } });
 $("#pix-copiar").addEventListener("click",()=>copiar("45670750802",$("#pix-chave")));
 
-/* Recados (prévia: ficam só nesta tela até ligarmos ao banco de dados) */
-const recados=[
+/* Firebase (projeto Recados-festas) — recados, curtidas e comentários em tempo real */
+const EVENTO_ID="15anoskath";
+const firebaseConfig={apiKey:"AIzaSyBbLGPmzOiXlb71pelOkpTvMA5rekx0MuI",authDomain:"recados-festas.firebaseapp.com",projectId:"recados-festas",storageBucket:"recados-festas.firebasestorage.app",messagingSenderId:"504948216460",appId:"1:504948216460:web:e11ca7546abaee58cb61a9"};
+const fbPronto=(async()=>{ try{
+  const app=await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js");
+  const fs=await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+  const fdb=fs.getFirestore(app.initializeApp(firebaseConfig));
+  return {fs,fdb,col:nome=>fs.collection(fdb,"eventos",EVENTO_ID,nome)};
+}catch(e){ console.warn("Firebase indisponível",e); return null; } })();
+
+/* Recados */
+const EXEMPLOS=[
   {n:"Exemplo",m:"Kath, que essa nova fase seja tão linda e delicada quanto você. Te amamos!",ex:true},
   {n:"Exemplo",m:"Parabéns, princesa! Que todos os seus sonhos floresçam.",ex:true}
 ];
-const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function desenhaMural(){ $("#mural").innerHTML=recados.map(r=>`<article class="recado"><p>“${esc(r.m)}”</p><footer><span>${esc(r.n)}</span>${r.ex?'<span class="ex">recado de exemplo</span>':''}</footer></article>`).join(""); }
+let recados=EXEMPLOS.slice();
+function desenhaMural(){ const mu=$("#mural"); mu.textContent="";
+  recados.forEach(r=>{ const art=document.createElement("article"); art.className="recado";
+    const p=document.createElement("p"); p.textContent="“"+r.m+"”";
+    const ft=document.createElement("footer"); const sn=document.createElement("span"); sn.textContent=r.n; ft.appendChild(sn);
+    if(r.ex){ const sx=document.createElement("span"); sx.className="ex"; sx.textContent="recado de exemplo"; ft.appendChild(sx); }
+    art.append(p,ft); mu.appendChild(art); }); }
 desenhaMural();
-$("#form-recado").addEventListener("submit",e=>{
-  e.preventDefault(); const n=$("#rec-nome").value.trim(), m=$("#rec-msg").value.trim();
-  if(!n||!m){ $("#rec-erro").textContent="Preencha seu nome e a mensagem."; return; }
-  $("#rec-erro").textContent=""; recados.unshift({n,m}); desenhaMural(); e.target.reset(); toast("Recado publicado no mural");
-});
+$("#rec-msg").addEventListener("input",e=>{ $("#rec-cont").textContent=e.target.value.length+"/500"; });
+fbPronto.then(fb=>{ if(!fb) return; const {fs}=fb;
+  fs.onSnapshot(fs.query(fb.col("recados"),fs.orderBy("data_envio","desc"),fs.limit(200)),snap=>{
+    const lista=snap.docs.map(d=>d.data()).filter(v=>v&&v.mensagem).map(v=>({n:String(v.nome||"Convidado").slice(0,60),m:String(v.mensagem).slice(0,500)}));
+    recados=lista.length?lista:EXEMPLOS.slice(); desenhaMural(); },err=>console.warn(err)); });
+$("#form-recado").addEventListener("submit",async e=>{
+  e.preventDefault(); const n=$("#rec-nome").value.trim().slice(0,60), m=$("#rec-msg").value.trim().slice(0,500), er=$("#rec-erro");
+  if(!n||!m){ er.textContent="Preencha seu nome e a mensagem."; return; }
+  let ult=0; try{ ult=+localStorage.getItem("kath15-ultimo-recado")||0; }catch(x){}
+  if(Date.now()-ult<30000){ er.textContent="Aguarde alguns segundos para enviar outro recado."; return; }
+  const fb=await fbPronto; if(!fb){ er.textContent="Não foi possível enviar agora. Tente novamente em instantes."; return; }
+  const btn=e.target.querySelector("button"); btn.disabled=true; er.textContent="";
+  try{ await fb.fs.addDoc(fb.col("recados"),{nome:n,mensagem:m,data_envio:fb.fs.serverTimestamp()});
+    try{ localStorage.setItem("kath15-ultimo-recado",String(Date.now())); }catch(x){}
+    e.target.reset(); $("#rec-cont").textContent="0/500"; toast("Recado enviado! Obrigada pelo carinho ✦");
+  }catch(x){ er.textContent="Não foi possível enviar agora. Tente novamente em instantes."; }
+  btn.disabled=false; });
 
 /* Galeria: curtidas e comentários */
 const FOTOS=["g1","g8","g7","g2","g9","g4","g10","g12","g3","g13","g5","g15","g6","g16","g17","g18","g19","g20","g21","g22","g23","g24","g25","g26","g27","g28","g29","g30"];
@@ -1144,23 +1171,23 @@ lb.addEventListener("click",e=>{ if(e.target===lb) fechar(); });
 addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape") fechar(); if(e.key==="ArrowLeft") abrir(atual-1); if(e.key==="ArrowRight") abrir(atual+1); });
 $("#lb-curtir").addEventListener("click",async()=>{ const f=FOTOS[atual], eu=curt[f].has(meuId), btn=$("#lb-curtir");
   btn.classList.remove("pulsa"); void btn.offsetWidth; if(!eu) btn.classList.add("pulsa");
-  if(db){ try{ const ref=db.collection("curtidas").doc(f+"__"+meuId); eu? await ref.delete() : await ref.set({foto:f,por:meuId,ts:Date.now()}); }catch(err){ toast("Não foi possível curtir agora."); } }
+  if(db){ try{ const ref=db.fs.doc(db.col("curtidas"),f+"__"+meuId); eu? await db.fs.deleteDoc(ref) : await db.fs.setDoc(ref,{foto:f,por:meuId,ts:Date.now()}); }catch(err){ toast("Não foi possível curtir agora."); } }
   else { eu?curt[f].delete(meuId):curt[f].add(meuId); const o=lerLocal(); o.c=o.c||{}; o.c[f]=!eu; salvarLocal(o); render(); } });
 $("#lb-form").addEventListener("submit",async e=>{ e.preventDefault(); const n=$("#lb-autor").value.trim(), tx=$("#lb-texto").value.trim(), f=FOTOS[atual];
   if(!n){ $("#lb-autor").focus(); toast("Escreva seu nome para comentar."); return; } if(!tx){ $("#lb-texto").focus(); return; }
   try{ localStorage.setItem(LS+"-nome",n); }catch(err){}
   const c={n,t:tx,ts:Date.now()};
-  if(db){ try{ await db.collection("comentarios").add({foto:f,nome:n,texto:tx,ts:c.ts,por:meuId}); }catch(err){ toast("Não foi possível enviar agora."); return; } }
+  if(db){ try{ await db.fs.addDoc(db.col("comentarios"),{foto:f,nome:n.slice(0,60),texto:tx.slice(0,300),ts:c.ts,por:meuId}); }catch(err){ toast("Não foi possível enviar agora."); return; } }
   else { coms[f].push(c); const o=lerLocal(); o.m=o.m||{}; o.m[f]=coms[f]; salvarLocal(o); render(); }
   $("#lb-texto").value=""; });
 try{ const nm=localStorage.getItem(LS+"-nome"); if(nm) $("#lb-autor").value=nm; }catch(e){}
 carregarLocal(); render();
-(async()=>{ try{
-  const d=await window.claude?.use?.("db"); const u=await window.claude?.use?.("user"); if(!d||!u) return;
-  const id=await u.id(); if(!id) return; db=d; meuId=id;
-  db.collection("curtidas").onSnapshot(s=>{ FOTOS.forEach(f=>curt[f]=new Set()); s.docs.forEach(x=>{ const v=x.data(); if(v&&curt[v.foto]) curt[v.foto].add(v.por); }); render(); });
-  db.collection("comentarios").orderBy("ts","asc").onSnapshot(s=>{ FOTOS.forEach(f=>coms[f]=[]); s.docs.forEach(x=>{ const v=x.data(); if(v&&coms[v.foto]) coms[v.foto].push({n:String(v.nome||"Convidado"),t:String(v.texto||""),ts:+v.ts||0}); }); render(); });
-}catch(e){} })();
+fbPronto.then(fb=>{ if(!fb) return; const {fs}=fb;
+  let vid; try{ vid=localStorage.getItem("kath15-visitante"); if(!vid){ vid="v"+Math.random().toString(36).slice(2,12)+Date.now().toString(36); localStorage.setItem("kath15-visitante",vid); } }catch(e){ vid="v"+Math.random().toString(36).slice(2,12); }
+  db=fb; meuId=vid;
+  fs.onSnapshot(fb.col("curtidas"),s=>{ FOTOS.forEach(f=>curt[f]=new Set()); s.docs.forEach(x=>{ const v=x.data(); if(v&&curt[v.foto]) curt[v.foto].add(v.por); }); render(); },e=>console.warn(e));
+  fs.onSnapshot(fs.query(fb.col("comentarios"),fs.orderBy("ts","asc")),s=>{ FOTOS.forEach(f=>coms[f]=[]); s.docs.forEach(x=>{ const v=x.data(); if(v&&coms[v.foto]) coms[v.foto].push({n:String(v.nome||"Convidado"),t:String(v.texto||""),ts:+v.ts||0}); }); render(); },e=>console.warn(e));
+});
 
 /* Revelar suavemente ao rolar + barra de progresso */
 (function(){
