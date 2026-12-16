@@ -13,12 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tubolata KM · Mockup 3D">
 <meta property="og:description" content="Gire a lata e veja todos os detalhes. Desenvolvido por Festa com a Carol.">
-<meta property="og:url" content="https://www.festacomacarol.com.br/mockup3dtubolatakath/">
-<meta property="og:image" content="https://www.festacomacarol.com.br/mockup3dtubolatakath/preview-whatsapp.jpg">
-<meta property="og:image:secure_url" content="https://www.festacomacarol.com.br/mockup3dtubolatakath/preview-whatsapp.jpg">
+<meta property="og:url" content="https://byfestacomacarol.com.br/mockup3dtubolatakath/">
+<meta property="og:image" content="https://byfestacomacarol.com.br/mockup3dtubolatakath/preview-whatsapp.jpg">
+<meta property="og:image:secure_url" content="https://byfestacomacarol.com.br/mockup3dtubolatakath/preview-whatsapp.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:site_name" content="Festa com a Carol">
-<link rel="canonical" href="https://www.festacomacarol.com.br/mockup3dtubolatakath/">
+<link rel="canonical" href="https://byfestacomacarol.com.br/mockup3dtubolatakath/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
@@ -47,6 +47,7 @@ button:focus-visible{outline:3px solid #d08a9b;outline-offset:2px}
 <p>Arraste para girar · roda ou pinça para aproximar</p>
 </header>
 <div id="msg">Carregando o 3D…</div>
+<script>setTimeout(function(){var m=document.getElementById("msg");if(m)m.textContent="Não foi possível carregar o 3D. Atualize a página ou abra no Chrome/Safari.";},15000);</script>
 <canvas id="c" aria-label="Modelo 3D da tubolata, arraste para girar"></canvas>
 <footer>
 <button id="spin" aria-pressed="true">Girar sozinha</button>
@@ -55,11 +56,11 @@ button:focus-visible{outline:3px solid #d08a9b;outline-offset:2px}
 <button data-v="back">Costas</button>
 <p class="cred">Desenvolvido por Festa com a Carol</p>
 </footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
 <script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js/+esm';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm';
 {
 const cv = document.getElementById('c'), msg = document.getElementById('msg');
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
