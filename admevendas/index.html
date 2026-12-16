@@ -1733,7 +1733,8 @@ function abrirVendaOrc(){ const o=ui.orc; if(!o) return; if(o.vendaRegistrada){ 
   $('#vo-ok').onclick=async()=>{ const bt=$('#vo-ok'); bt.disabled=true;
     ui.orc.status='aprovado'; await salvarOrc(); if(!ui.orc.id||ui.orcDirty){ bt.disabled=false; return; }
     const pedidoId='o'+Date.now().toString(36); const data=$('#vo-data').value||today(); const cli=$('#vo-cli').value.trim(); const wpp=$('#vo-wpp').value.trim(); if(!wpp){ toast('Coloque o WhatsApp da cliente.'); $('#vo-wpp').focus(); bt.disabled=false; return; } let n=0;
-    for(const x of L){ const doc={data,pedidoId,orcamentoId:ui.orc.id,produtoId:x.produtoId,produtoNome:x.produtoNome,variacao:x.variacao,categoria:x.categoria,qtd:x.qtd,precoUnit:Math.round(x.preco*10000)/10000,custoUnit:x.custoUnit,pagamento:pag,status:st,cliente:cli,whats:wpp}; if(x.liberadaAbaixo) doc.liberadaAbaixo=true;
+    let custoDet=null; try{ custoDet=gastosPrevistos({orc:ui.orc,f:{},its:L.map(x=>({qtd:x.qtd,precoUnit:x.preco,custoUnit:x.custoUnit,pagamento:pag,categoria:x.categoria,produtoId:x.produtoId,produtoNome:x.produtoNome}))}); }catch(_){}
+    for(const x of L){ const doc={data,pedidoId,orcamentoId:ui.orc.id,produtoId:x.produtoId,produtoNome:x.produtoNome,variacao:x.variacao,categoria:x.categoria,qtd:x.qtd,precoUnit:Math.round(x.preco*10000)/10000,custoUnit:x.custoUnit,pagamento:pag,status:st,cliente:cli,whats:wpp}; if(x.liberadaAbaixo) doc.liberadaAbaixo=true; if(!n&&custoDet&&custoDet.length) doc.custoDet=custoDet;
       if(await criar('vendas',doc,`${x.qtd}× ${x.produtoNome} · ${brl(x.preco*x.qtd)} · do ${o.numero||'orçamento'}`)) n++; }
     if(n){ await editar('orcamentos',ui.orc.id,{vendaRegistrada:true,status:'aprovado',whats:wpp},`Orçamento ${o.numero||''} virou venda`); ui.orc.vendaRegistrada=true; ui.orc.status='aprovado'; fechar(); confetti(); ui.vfAberto=pedidoId; ui.vendaFoco=pedidoId; ui.vfStatus='todas'; ui.orc=null; ui.orcDirty=false; ui.orcTab='lista'; go('orcamentos'); toast(`Orçamento salvo e venda lançada (${n} item(ns)).`, {label:'Ver venda', fn:()=>go('vendas')}); }
     else bt.disabled=false; };
@@ -2103,7 +2104,7 @@ function acertoCalc(p){
   const g={enrique:0,carol:0}; its.forEach(i=>g[i.quem]=(g[i.quem]||0)+(Number(i.valor)||0));
   const gastos=g.enrique+g.carol;
   const prev=p.its.map(vendaCalc).reduce((a,b)=>({receita:a.receita+b.receita,custo:a.custo+b.custo+b.taxa,lucro:a.lucro+b.lucro}),{receita:0,custo:0,lucro:0});
-  { const gp=gastosPrevistos(p).reduce((a,r)=>a+r.valor,0); if(gp>prev.custo+0.004){ prev.custo=gp; prev.lucro=prev.receita-gp; } } // o previsto inclui tudo que o orçamento considerou (brinde, adicionais…)
+  { const gp=gastosPrevistos(p).reduce((a,r)=>a+r.valor,0); if(gp>0){ prev.custo=gp; prev.lucro=prev.receita-gp; } } // o previsto inclui tudo que o orçamento considerou (brinde, adicionais…)
   const receita=prev.receita, lucro=receita-gastos, metade=lucro/2;
   return {A,its,g,gastos,receita,lucro,metade,rec:{enrique:g.enrique+metade,carol:g.carol+metade},prev,
     varCusto:gastos-prev.custo,varLucro:lucro-prev.lucro,margem:receita?lucro/receita*100:0,margemPrev:receita?prev.lucro/receita*100:0};
@@ -2113,6 +2114,7 @@ function varTxt(v,bomSeMenor){ if(Math.abs(v)<0.005) return '<span class="ac-eq"
 
 // gastos que o app já considerou na venda (componentes dos produtos, extras e taxa), para lançar com um toque
 function gastosPrevistos(p){
+  if(Array.isArray(p.f?.custoDet)&&p.f.custoDet.length) return p.f.custoDet.map(r=>({...r})); // fotografia do custo no dia da venda
   const rows={}, ord=[];
   const add=(key,nome,q,u,grupo)=>{ if(!(u>0)||!(q>0)) return; if(!rows[key]){ rows[key]={key,nome,grupo:grupo||'',valor:0,q:0,us:new Set()}; ord.push(key); } const r=rows[key]; r.valor+=q*u; r.q+=q; r.us.add(Math.round(u*100)); };
   const grupoG=(id,alt)=>{ const g=id&&state.gastos.find(y=>y.id===id); return g? USOS[usoDe(g)] : (alt||''); };
@@ -2134,9 +2136,7 @@ function gastosPrevistos(p){
   }
   const tx=p.its.reduce((a,x)=>a+vendaCalc(x).taxa,0); add('taxa','Taxa da maquininha',1,tx,'Taxas');
   let L=ord.map(k=>{ const r=rows[k]; return {key:k,nome:r.nome,grupo:r.grupo,valor:Math.round(r.valor*100)/100,det:r.us.size===1&&r.q>1?`${r.q} × ${brl([...r.us][0]/100)}`:''}; });
-  // o que a venda guardou de custo e não apareceu acima (ex.: preço de um gasto mudou depois)
-  const prev=p.its.reduce((a,x)=>a+(Number(x.qtd)||0)*(Number(x.custoUnit)||0),0)+tx; const soma=L.reduce((a,r)=>a+r.valor,0); const dif=Math.round((prev-soma)*100)/100;
-  if(dif>=0.01) L.push({key:'ajuste',nome:'Outros custos da venda',grupo:'Ajuste',valor:dif,det:''});
+  // (sem linha de ajuste: o previsto é a soma dos itens acima)
   const ordem=['Produção','Adicionais','Experiência de entrega','Brinde','Envio e extras','Taxas','Ajuste'];
   return L.sort((a,b)=>((ordem.indexOf(a.grupo)+1)||5)-((ordem.indexOf(b.grupo)+1)||5));
 }
