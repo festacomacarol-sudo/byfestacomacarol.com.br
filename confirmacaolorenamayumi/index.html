@@ -187,7 +187,7 @@
   }
 
   #idadeWrap{
-    max-height: 220px;
+    max-height: 420px;
     overflow: hidden;
     transition: max-height 0.35s ease, opacity 0.35s ease;
   }
@@ -235,6 +235,27 @@
     color: rgba(243,233,210,0.6);
   }
 
+  button:disabled{ opacity:0.7; cursor:default; }
+  [hidden]{ display:none !important; }
+
+  .sucesso{ text-align:center; }
+  .sucesso h2{
+    font-family:'Cinzel', serif;
+    font-weight:500;
+    font-size:1.35rem;
+    color:var(--gold-light);
+    margin:0 0 12px;
+    outline:none;
+  }
+  .sucesso p{ font-size:1.15rem; line-height:1.5; margin:0 0 20px; }
+  .link-zap{
+    color:var(--gold-light);
+    text-underline-offset:5px;
+    display:inline-block;
+    padding:10px;
+    font-size:1.05rem;
+  }
+
   .error{
     color: #e7b3ab;
     font-size: 0.85rem;
@@ -276,6 +297,9 @@
     </div>
 
     <div class="field" id="idadeWrap">
+      <label for="total">Total de confirmados</label>
+      <input type="number" id="total" min="1" max="50" step="1" inputmode="numeric" placeholder="Ex.: 2">
+      <span class="hint" style="margin-bottom:22px">Conte todos que irão à festa: adultos, adolescentes e crianças.</span>
       <label>Entre os confirmados acima, quantos são:</label>
       <div class="idade-row">
         <div>
@@ -292,12 +316,23 @@
 
     <button type="submit">Enviar confirmação</button>
     <div class="error" id="formError">Por favor, preencha o nome e informe se irá à festa.</div>
+    <a class="link-zap" id="zapErro" target="_blank" rel="noopener" style="text-align:center" hidden>Confirmar pelo WhatsApp</a>
   </form>
 
-  <div class="footer-note">Sua resposta será enviada por WhatsApp.</div>
+  <div class="sucesso" id="sucesso" hidden>
+    <h2 id="sucessoTitulo" tabindex="-1"></h2>
+    <p id="sucessoTexto"></p>
+    <a class="link-zap" id="zapOk" target="_blank" rel="noopener">Avisar também pelo WhatsApp</a>
+  </div>
+
+  <div class="footer-note" id="nota">Sua resposta será enviada por WhatsApp.</div>
 </div>
 
 <script>
+  // COLE AQUI, entre as aspas, o link do app da Web do Apps Script (termina em /exec).
+  // Enquanto estiver vazio, a confirmação continua indo pelo WhatsApp.
+  const PLANILHA_URL = "https://script.google.com/macros/s/AKfycbxljVEAHWZ8UxEP2JM-tboB5ElYz9ubh7T6YSUt0-88Q9UWqpcMHxveOywDC5oi9v8h/exec";
+
   // Número de WhatsApp que receberá as confirmações (formato internacional, sem espaços/símbolos).
   // Ex.: 55 11 94765-0896 -> "5511947650896"
   const WHATSAPP_NUMBER = "5511976505396";
@@ -311,14 +346,25 @@
     const selected = document.querySelector('input[name="vaiFesta"]:checked');
     if (selected && selected.value === "Não") {
       idadeWrap.classList.add('hidden');
+      idadeWrap.inert = true;
     } else {
       idadeWrap.classList.remove('hidden');
+      idadeWrap.inert = false;
     }
   }
   vaiFestaRadios.forEach(r => r.addEventListener('change', toggleIdade));
 
-  form.addEventListener('submit', function(e){
+  const botao = form.querySelector('button[type="submit"]');
+  const nota = document.getElementById('nota');
+  const zapErro = document.getElementById('zapErro');
+  if (PLANILHA_URL) nota.textContent = "Sua resposta vai direto para a lista da festa.";
+
+  let envio = { chave: "", id: "" };
+
+  form.addEventListener('submit', async function(e){
     e.preventDefault();
+    if (botao.disabled) return;
+    zapErro.hidden = true;
 
     const nomes = document.getElementById('nomes').value.trim();
     const vaiFestaEl = document.querySelector('input[name="vaiFesta"]:checked');
@@ -326,25 +372,75 @@
     const adolescentesEl = document.getElementById('adolescentes');
 
     if (!nomes || !vaiFestaEl) {
+      formError.textContent = "Por favor, preencha o nome e informe se irá à festa.";
       formError.style.display = 'block';
       return;
     }
     formError.style.display = 'none';
 
     const vaiFesta = vaiFestaEl.value;
+    const total = vaiFesta === "Sim" ? (document.getElementById('total').value || "0") : "0";
     const criancas = vaiFesta === "Sim" ? (criancasEl.value || "0") : "0";
     const adolescentes = vaiFesta === "Sim" ? (adolescentesEl.value || "0") : "0";
+
+    if (vaiFesta === "Sim") {
+      let aviso = "";
+      if (Number(total) < 1) aviso = "Informe o total de confirmados.";
+      else if (Number(criancas) + Number(adolescentes) > Number(total)) aviso = "Crianças e adolescentes não podem somar mais que o total de confirmados.";
+      if (aviso) {
+        formError.textContent = aviso;
+        formError.style.display = 'block';
+        document.getElementById('total').focus();
+        return;
+      }
+    }
 
     let mensagem = `Confirmação de presença - Lorena Mayumi XV%0A%0A`;
     mensagem += `Convidados: ${encodeURIComponent(nomes)}%0A`;
     mensagem += `Vai à festa: ${encodeURIComponent(vaiFesta)}%0A`;
     if (vaiFesta === "Sim") {
+      mensagem += `Total de confirmados: ${encodeURIComponent(total)}%0A`;
       mensagem += `Crianças (até 12 anos): ${encodeURIComponent(criancas)}%0A`;
       mensagem += `Adolescentes (13 a 17 anos): ${encodeURIComponent(adolescentes)}%0A`;
     }
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensagem}`;
-    window.open(url, '_blank');
+    if (!PLANILHA_URL) { window.open(url, '_blank'); return; }
+
+    // Mesmo código para a mesma resposta: tentar de novo não duplica na planilha.
+    const dados = { nomes, vaiFesta, total, criancas, adolescentes };
+    const chave = JSON.stringify(dados);
+    if (envio.chave !== chave) envio = { chave, id: Date.now() + "-" + Math.random().toString(36).slice(2) };
+
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+    try {
+      const resp = await fetch(PLANILHA_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...dados, id: envio.id })
+      });
+      const r = await resp.json();
+      if (!r.ok) throw new Error(r.erro);
+
+      const vai = vaiFesta === "Sim";
+      document.getElementById('sucessoTitulo').textContent = vai ? "Presença confirmada!" : "Resposta recebida";
+      document.getElementById('sucessoTexto').textContent = vai
+        ? "Obrigada por confirmar. Esperamos você no baile!"
+        : "Obrigada por avisar. Sentiremos a sua falta!";
+      document.getElementById('zapOk').href = url;
+      form.hidden = true;
+      nota.hidden = true;
+      document.getElementById('sucesso').hidden = false;
+      document.getElementById('sucessoTitulo').focus();
+    } catch (erro) {
+      formError.textContent = "Não conseguimos registrar agora. Tente de novo ou confirme pelo WhatsApp.";
+      formError.style.display = 'block';
+      zapErro.href = url;
+      zapErro.hidden = false;
+      botao.disabled = false;
+      botao.textContent = "Enviar confirmação";
+    }
   });
 
   toggleIdade();
