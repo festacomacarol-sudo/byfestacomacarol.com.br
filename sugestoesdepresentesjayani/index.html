@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dress code – Jayani 25 anos</title>
+<title>Sugestão de presentes – Jayani 25 anos</title>
 <meta name="description" content="Venha celebrar comigo o meu aniversário! 13 de fevereiro às 19h30 – Cerimonial Villa Bianco.">
 <meta property="og:title" content="Aniversário Jayani – 25 anos">
 <meta property="og:description" content="13 de fevereiro às 19h30 • Cerimonial Villa Bianco">
@@ -81,22 +81,22 @@ body{align-items:flex-start;padding:24px 14px;background:linear-gradient(180deg,
 </head>
 <body>
 
-<div class="modal" id="m-dress" aria-labelledby="t-dress">
+<div class="modal" id="m-presentes" aria-labelledby="t-presentes">
   <div class="caixa">
     <button class="fechar" aria-label="Fechar">×</button>
-    <h2 id="t-dress">Dress Code</h2>
-    <p class="sub" id="dress-traje"></p>
-    <p id="dress-texto"></p>
-    <div class="cores" id="dress-cores"></div>
-    <div class="generos">
-      <div><b>Para ela</b><img class="look" id="dress-ela-img" alt="Sugestão de look feminino em tons claros"><span id="dress-ela"></span></div>
-      <div><b>Para ele</b><img class="look" id="dress-ele-img" alt="Sugestão de look masculino em tons claros"><span id="dress-ele"></span></div>
+    <h2 id="t-presentes">Sugestão de Presentes</h2>
+    <p class="sub">Sua presença é o maior presente</p>
+    <p id="presentes-texto"></p>
+    <div id="presentes-pix-area">
+      <div class="pix" id="presentes-pix"></div>
+      <button class="btn" id="copiar-pix">Copiar chave Pix</button>
     </div>
-    <p class="proibido" id="dress-obs"></p>
+    <p class="sub" style="margin:18px 0 4px">Minhas medidas</p>
+    <ul class="lista medidas" id="presentes-medidas"></ul>
   </div>
 </div>
 
-<!-- ============ CONFIRME SUA PRESENÇA ============ -->
+<!-- ============ DRESS CODE ============ -->
 <script>
 /* =====================================================================
    ✏️  CONFIGURAÇÃO DO CONVITE – EDITE SÓ ESTA PARTE
