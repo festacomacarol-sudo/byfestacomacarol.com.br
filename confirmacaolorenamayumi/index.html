@@ -316,21 +316,19 @@
 
     <button type="submit">Enviar confirmação</button>
     <div class="error" id="formError">Por favor, preencha o nome e informe se irá à festa.</div>
-    <a class="link-zap" id="zapErro" target="_blank" rel="noopener" style="text-align:center" hidden>Confirmar pelo WhatsApp</a>
   </form>
 
   <div class="sucesso" id="sucesso" hidden>
     <h2 id="sucessoTitulo" tabindex="-1"></h2>
     <p id="sucessoTexto"></p>
-    <a class="link-zap" id="zapOk" target="_blank" rel="noopener">Avisar também pelo WhatsApp</a>
+    <a class="link-zap" id="zapOk" target="_blank" rel="noopener">Avisar no WhatsApp que confirmei</a>
   </div>
 
-  <div class="footer-note" id="nota">Sua resposta será enviada por WhatsApp.</div>
+  <div class="footer-note" id="nota">Sua resposta vai direto para a lista da festa.</div>
 </div>
 
 <script>
   // COLE AQUI, entre as aspas, o link do app da Web do Apps Script (termina em /exec).
-  // Enquanto estiver vazio, a confirmação continua indo pelo WhatsApp.
   const PLANILHA_URL = "https://script.google.com/macros/s/AKfycbxljVEAHWZ8UxEP2JM-tboB5ElYz9ubh7T6YSUt0-88Q9UWqpcMHxveOywDC5oi9v8h/exec";
 
   // Número de WhatsApp que receberá as confirmações (formato internacional, sem espaços/símbolos).
@@ -356,15 +354,12 @@
 
   const botao = form.querySelector('button[type="submit"]');
   const nota = document.getElementById('nota');
-  const zapErro = document.getElementById('zapErro');
-  if (PLANILHA_URL) nota.textContent = "Sua resposta vai direto para a lista da festa.";
 
   let envio = { chave: "", id: "" };
 
   form.addEventListener('submit', async function(e){
     e.preventDefault();
     if (botao.disabled) return;
-    zapErro.hidden = true;
 
     const nomes = document.getElementById('nomes').value.trim();
     const vaiFestaEl = document.querySelector('input[name="vaiFesta"]:checked');
@@ -395,18 +390,11 @@
       }
     }
 
-    let mensagem = `Confirmação de presença - Lorena Mayumi XV%0A%0A`;
-    mensagem += `Convidados: ${encodeURIComponent(nomes)}%0A`;
-    mensagem += `Vai à festa: ${encodeURIComponent(vaiFesta)}%0A`;
-    if (vaiFesta === "Sim") {
-      mensagem += `Total de confirmados: ${encodeURIComponent(total)}%0A`;
-      mensagem += `Crianças (até 12 anos): ${encodeURIComponent(criancas)}%0A`;
-      mensagem += `Adolescentes (13 a 17 anos): ${encodeURIComponent(adolescentes)}%0A`;
-    }
-
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensagem}`;
-    if (!PLANILHA_URL) { window.open(url, '_blank'); return; }
-
+    // Mensagem do WhatsApp: só é oferecida depois que a resposta entra na planilha.
+    const texto = vaiFesta === "Sim"
+      ? `Oi! Confirmei minha presença na festa da Lorena Mayumi XV. Confirmação feita!\n\nConvidados: ${nomes}`
+      : `Oi! Respondi a confirmação da festa da Lorena Mayumi XV: infelizmente não poderei ir.\n\nConvidados: ${nomes}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
     // Mesmo código para a mesma resposta: tentar de novo não duplica na planilha.
     const dados = { nomes, vaiFesta, total, criancas, adolescentes };
     const chave = JSON.stringify(dados);
@@ -429,15 +417,14 @@
         ? "Obrigada por confirmar. Esperamos você no baile!"
         : "Obrigada por avisar. Sentiremos a sua falta!";
       document.getElementById('zapOk').href = url;
+      document.getElementById('zapOk').textContent = vai ? "Avisar no WhatsApp que confirmei" : "Avisar no WhatsApp";
       form.hidden = true;
       nota.hidden = true;
       document.getElementById('sucesso').hidden = false;
       document.getElementById('sucessoTitulo').focus();
     } catch (erro) {
-      formError.textContent = "Não conseguimos registrar agora. Tente de novo ou confirme pelo WhatsApp.";
+      formError.textContent = "Não conseguimos registrar agora. Verifique sua internet e toque em enviar de novo.";
       formError.style.display = 'block';
-      zapErro.href = url;
-      zapErro.hidden = false;
       botao.disabled = false;
       botao.textContent = "Enviar confirmação";
     }
