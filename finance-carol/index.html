@@ -252,12 +252,12 @@ function linhaSaldo(i,L){const el=$('g-lin'),W=Math.max(240,el.clientWidth),H=23
 const linha=(x,i)=>{const pos=x.t=='g',c=x.t=='c';return `<li><div class="t">${esc(x.nome||(c?'Cofrinho':'Sem descrição'))}<small>${esc(x.d.slice(8)+'/'+x.d.slice(5,7))} · ${esc(c?(x.v<0?'Retirada':'Guardado')+(nomeMeta(x.meta)?' em '+nomeMeta(x.meta):''):pos?'Ganho':x.cat)}${x.conta?' · conta do mês':''}${venc(x)?' · '+esc(venc(x)):''}</small></div><span class="v">${pos?'+ ':c?'':'− '}${R(x.v)}</span><button class="link" id="e-${esc(x.id)}" data-ed="${esc(x.id)}" data-i="${i}">Editar</button></li>`};
 const ordena=()=>S.metas.sort((a,b)=>(a.o||0)-(b.o||0));
 const nomeMeta=id=>S.metas.find(m=>m.id==id)?.nome||'';
-const LOGO={Nubank:'nubank','Mercado Pago':'mercadopago','Banco do Brasil':'bb',Amazon:'amazon',Studio:'escritorio','Conta Amor':'banheira','Poupança':'mansao','Poupança casal':'cachorro'},SEMB='Studio';
+const LOGO={Nubank:'nubank','Mercado Pago':'mercadopago','Banco do Brasil':'bb',Amazon:'amazon',Studio:'escritorio','Conta Amor':'banheira','Poupança':'mansao','Poupança casal':'cachorro'},SEMB='Studio',nomeB=b=>b=='Investimento'?'Poupança casal':b;
 const logo=n=>LOGO[n]?`<img class="logo" src="${IMG[LOGO[n]]}" alt="">`:`<span class="logo sem" aria-hidden="true">${esc(n[0])}</span>`;
 const pintaLg=()=>{const v=$('f-banco').value;$('lg').innerHTML=Object.keys(LOGO).map((n,i)=>`<button type="button" id="lg-${i}" data-lg="${n}" aria-pressed="${n==v}" aria-label="${n}" title="${n}">${logo(n)}</button>`).join('')};
 const venc=x=>[x.dia&&'vence dia '+x.dia,x.banco].filter(Boolean).join(' · ');
 let BCO=['Nubank','Banco do Brasil','Caixa','Itaú','Bradesco','Santander','Mercado Pago','Dinheiro','Poupança'],DIAB={};
-const bancos=()=>[...new Set([...Object.keys(LOGO),...BCO,...(S.cfg.bancos||[]),...S.contas.map(c=>c.banco),...S.mes.flat().map(x=>x.banco)])].filter(Boolean);
+const bancos=()=>[...new Set([...Object.keys(LOGO),...BCO,...(S.cfg.bancos||[]),...S.contas.map(c=>c.banco),...S.mes.flat().map(x=>x.banco)].map(nomeB))].filter(Boolean);
 const optB=v=>[...[SEMB,...new Set([...bancos(),v].filter(b=>b&&b!=SEMB))].map(b=>[b,b])];
 const contasMes=i=>{const P=S.mes[i].filter(x=>x.conta);return S.contas.filter(c=>vale(c,YMS[i])||P.some(p=>p.conta==c.id)).map(c=>({c,p:P.find(p=>p.conta==c.id)}))};
 const parc=(c,ym)=>c.n?`${c.p0+dif(c.ini,ym)} de ${c.n}`:'';
@@ -387,7 +387,7 @@ async function liga(){const U=window.claude?.use;const db=U?await U('db').catch(
  const pend=new Set(['cfg','hist','cortes','contas','metas','mural',...YMS]);const tm=setTimeout(()=>avisa('A conexão está lenta. Os valores podem estar desatualizados.'),1e4);
  const err=e=>{clearTimeout(tm);S.ok=false;avisa(e?.code=='permission-denied'?'Esta conta não tem acesso. Confira o e-mail nas regras do Firebase.':'A conexão com seus dados caiu. Abra a página de novo para continuar.')};
  const veio=(k,s)=>{if(!s.metadata.fromCache&&pend.delete(k)&&!pend.size){clearTimeout(tm);S.ok=true;avisa('')}$('w-ini').hidden=!S.ok||S.metas.length+S.contas.length+S.mes.flat().length>0;pinta()};
- const col=q=>q.docs.map(d=>({...d.data(),id:d.id}));
+ const col=q=>q.docs.map(d=>{const o={...d.data(),id:d.id};if(o.banco)o.banco=nomeB(o.banco);return o});
  db.doc('cfg/main').onSnapshot(s=>{S.cfg=s.data()||{};{const c=S.cfg,k=CATS.join();if(c.cats)CATS=c.cats;if(c.bco)BCO=c.bco;if(c.diab)DIAB=c.diab;if(c.pal)PAL=c.pal.map(x=>[x.c,new RegExp(x.r)]);if(k!=CATS.join()){const v=$('f-cat').value;$('f-cat').innerHTML=CATS.map(x=>`<option>${esc(x)}</option>`).join('');$('f-cat').value=CATS.includes(v)?v:CATS[0]}}if(!s.metadata.fromCache)S.cfgOk=true;veio('cfg',s)},err);
  db.doc('hist/y2026').onSnapshot(s=>{S.hist=s.data()||{};veio('hist',s)},err);
  db.doc('hist/cortes').onSnapshot(s=>{S.cortes=s.data()?.items||[];S.checks=s.data()?.checks||[];veio('cortes',s)},err);
